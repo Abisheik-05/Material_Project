@@ -1,0 +1,214 @@
+import React from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { 
+  ArrowLeft, FlaskConical, Activity, Zap, 
+  ShieldAlert, Sparkles, Share2, Download, Hexagon, Layers
+} from 'lucide-react';
+import { 
+  ResponsiveContainer, RadialBarChart, RadialBar, 
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend
+} from 'recharts';
+
+// Mock data (in a real app, this would be fetched based on the ID)
+const mockMaterial = {
+  id: 1,
+  name: "NaFePO4",
+  formula: "Sodium Iron Mophosphate",
+  description: "A novel polyanionic compound identified for potential high-capacity sodium-ion battery applications with enhanced thermal stability.",
+  properties: {
+    bandgap: 1.48,
+    formationEnergy: -2.35, // eV/atom
+    stability: 0.92,
+    novelty: 0.81,
+    conductivity: "Medium",
+    density: 3.42, // g/cm³
+  },
+  color: "emerald"
+};
+
+// Mock chart data showing property distribution vs known materials
+const propertyChartData = [
+  { name: 'Bandgap', value: mockMaterial.properties.bandgap, baseline: 1.2 },
+  { name: 'Stability', value: mockMaterial.properties.stability * 3, baseline: 2.5 },
+  { name: 'Novelty', value: mockMaterial.properties.novelty * 4, baseline: 1.5 },
+  { name: 'Density', value: mockMaterial.properties.density, baseline: 3.1 },
+];
+
+const similarMaterials = [
+  { name: "LiFePO4", similarity: "94%" },
+  { name: "NaMnPO4", similarity: "87%" },
+  { name: "Na3V2(PO4)3", similarity: "82%" },
+];
+
+// Novelty Score Radial Chart Data
+const noveltyData = [
+  { name: 'Baseline', uv: 100, fill: '#1e293b' },
+  { name: 'Score', uv: mockMaterial.properties.novelty * 100, fill: '#34d399' }
+];
+
+const PropertyCard = ({ icon: Icon, label, value, unit, colorClass }) => (
+  <div className="bg-[#151e32]/50 border border-white/5 rounded-2xl p-5 flex items-center gap-4 hover:bg-[#151e32]/80 transition-colors">
+    <div className={`p-3 rounded-xl bg-white/5 ${colorClass}`}>
+      <Icon className="w-6 h-6" />
+    </div>
+    <div>
+      <p className="text-sm text-gray-400 mb-1">{label}</p>
+      <div className="text-xl font-semibold text-white font-mono">
+        {value} <span className="text-sm font-normal text-gray-500">{unit}</span>
+      </div>
+    </div>
+  </div>
+);
+
+const MaterialDetails = () => {
+  const { id } = useParams();
+  
+  // In a real app, use `id` to fetch material details. We'll just use the mock data here.
+  const material = mockMaterial;
+
+  return (
+    <div className="pt-24 pb-20 min-h-screen relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Navigation & Actions */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+          <Link
+            to="/results"
+            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to Results
+          </Link>
+          <div className="flex gap-3">
+            <button className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg transition-colors border border-white/10 text-sm">
+              <Share2 className="w-4 h-4" /> Share
+            </button>
+            <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 rounded-lg transition-colors border border-blue-500/30 text-sm">
+              <Download className="w-4 h-4" /> Export CIF
+            </button>
+          </div>
+        </div>
+
+        {/* Header Content */}
+        <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 relative overflow-hidden">
+          <div className={`absolute top-0 right-0 w-96 h-96 bg-${material.color}-500/10 rounded-full mix-blend-screen filter blur-[100px] pointer-events-none`} />
+          <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
+            <div className={`w-32 h-32 shrink-0 bg-[#0f172a] rounded-2xl border border-white/10 flex items-center justify-center shadow-lg`}>
+              <Hexagon className={`w-16 h-16 text-${material.color}-400`} />
+            </div>
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-4xl font-bold text-white font-mono tracking-tight">{material.name}</h1>
+                <span className="px-3 py-1 bg-white/10 rounded-full border border-white/10 text-xs font-semibold text-gray-300">
+                  AI Generated
+                </span>
+              </div>
+              <h2 className="text-xl text-gray-400 mb-4">{material.formula}</h2>
+              <p className="text-gray-300 leading-relaxed max-w-3xl">
+                {material.description}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Grid Layout for Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* Main Properties Column */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Property Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <PropertyCard 
+                icon={Activity} label="Predicted Bandgap" 
+                value={material.properties.bandgap} unit="eV" colorClass="text-blue-400 border-blue-400/20"
+              />
+              <PropertyCard 
+                icon={Layers} label="Formation Energy" 
+                value={material.properties.formationEnergy} unit="eV/atom" colorClass="text-purple-400 border-purple-400/20"
+              />
+              <PropertyCard 
+                icon={ShieldAlert} label="Stability Score" 
+                value={material.properties.stability} unit="/ 1.0" colorClass="text-emerald-400 border-emerald-400/20"
+              />
+              <PropertyCard 
+                icon={Zap} label="Conductivity Level" 
+                value={material.properties.conductivity} unit="" colorClass="text-yellow-400 border-yellow-400/20"
+              />
+            </div>
+
+            {/* Performance Chart */}
+            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
+              <h3 className="text-lg font-semibold text-white mb-6">Property Profile (vs. Baseline)</h3>
+              <div className="h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={propertyChartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                    <XAxis dataKey="name" stroke="#9ca3af" tick={{fill: '#9ca3af'}} />
+                    <YAxis stroke="#9ca3af" tick={{fill: '#9ca3af'}} />
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.1)', color: '#fff' }}
+                      itemStyle={{ color: '#fff' }}
+                    />
+                    <Legend />
+                    <Line type="monotone" dataKey="value" name="Predicted" stroke="#34d399" strokeWidth={3} dot={{r: 6, fill: '#34d399'}} activeDot={{ r: 8 }} />
+                    <Line type="monotone" dataKey="baseline" name="Known Avg Baseline" stroke="#6b7280" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar Column */}
+          <div className="space-y-8">
+            
+            {/* Novelty Score Visualization */}
+            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 flex flex-col items-center">
+              <div className="w-full flex justify-between items-center mb-2">
+                <h3 className="text-lg font-semibold text-white">Novelty Index</h3>
+                <Sparkles className="w-5 h-5 text-emerald-400" />
+              </div>
+              <p className="text-xs text-gray-500 w-full mb-4">Unique structural arrangement probability</p>
+              
+              <div className="relative w-48 h-48">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadialBarChart 
+                    cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" 
+                    barSize={15} data={noveltyData} startAngle={90} endAngle={-270}
+                  >
+                    <RadialBar minAngle={15} background={{ fill: 'rgba(255,255,255,0.05)' }} clockWise dataKey="uv" cornerRadius={10} />
+                  </RadialBarChart>
+                </ResponsiveContainer>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-4xl font-bold text-white font-mono bg-clip-text text-transparent bg-gradient-to-br from-emerald-400 to-emerald-600">
+                    {(material.properties.novelty * 100).toFixed(0)}
+                  </span>
+                  <span className="text-xs text-gray-400 mt-1">/ 100</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Similar Known Materials */}
+            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
+              <h3 className="text-lg font-semibold text-white mb-4">Similar Known Materials</h3>
+              <ul className="space-y-3">
+                {similarMaterials.map((sim, idx) => (
+                  <li key={idx} className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
+                    <span className="font-mono text-gray-300 text-sm">{sim.name}</span>
+                    <span className="text-xs font-semibold inline-flex items-center px-2 py-1 rounded bg-blue-500/10 text-blue-400">
+                      {sim.similarity} match
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <button className="w-full mt-4 text-xs text-gray-400 hover:text-white transition-colors underline underline-offset-2">
+                View all structural neighbors
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MaterialDetails;
