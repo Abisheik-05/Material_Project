@@ -5,63 +5,7 @@ import {
   Activity, Zap, ShieldAlert, Sparkles, ChevronRight 
 } from 'lucide-react';
 
-// Mock AI generated materials
-const generatedMaterials = [
-  {
-    id: 1,
-    name: "NaFePO4",
-    bandgap: 1.48,
-    stability: 0.92,
-    novelty: 0.81,
-    conductivity: "Medium",
-    color: "emerald"
-  },
-  {
-    id: 2,
-    name: "Li2MnO3",
-    bandgap: 2.10,
-    stability: 0.85,
-    novelty: 0.65,
-    conductivity: "Low",
-    color: "blue"
-  },
-  {
-    id: 3,
-    name: "CoSb3",
-    bandgap: 0.55,
-    stability: 0.78,
-    novelty: 0.94,
-    conductivity: "High",
-    color: "indigo"
-  },
-  {
-    id: 4,
-    name: "SrTiO3",
-    bandgap: 3.20,
-    stability: 0.99,
-    novelty: 0.42,
-    conductivity: "Low",
-    color: "teal"
-  },
-  {
-    id: 5,
-    name: "Bi2Te3",
-    bandgap: 0.15,
-    stability: 0.88,
-    novelty: 0.76,
-    conductivity: "High",
-    color: "blue"
-  },
-  {
-    id: 6,
-    name: "CsPbI3",
-    bandgap: 1.73,
-    stability: 0.62,
-    novelty: 0.89,
-    conductivity: "Medium",
-    color: "emerald"
-  }
-];
+// Materials are passed via route state
 
 const ScoreBadge = ({ value, type }) => {
   let colorClass = "text-emerald-400 bg-emerald-400/10";
@@ -147,6 +91,18 @@ const MaterialCard = ({ material }) => (
 const Results = () => {
   const location = useLocation();
   const parameters = location.state?.parameters;
+  const materials = location.state?.materials || [];
+
+  // Sort and color materials dynamically
+  const colors = ['blue', 'emerald', 'indigo', 'teal', 'cyan'];
+  const processedMaterials = materials.map((m, idx) => ({
+    ...m,
+    id: idx + 1,
+    name: m.composition,
+    color: colors[idx % colors.length],
+    novelty: m.score, // Backend 'score' maps to 'novelty' UI field
+    conductivity: m.conductivity || (m.bandgap < 0.1 ? 'High' : m.bandgap < 2 ? 'Medium' : 'Low')
+  }));
 
   return (
     <div className="pt-28 pb-20 min-h-screen relative z-10">
@@ -165,7 +121,7 @@ const Results = () => {
               Candidate Materials
             </h1>
             <p className="text-gray-400 max-w-2xl text-lg">
-              Our models have identified {generatedMaterials.length} novel structures matching your criteria. Discovered materials are ranked by aggregate stability and novelty signals.
+              Our models have identified {processedMaterials.length} novel structures matching your criteria. Discovered materials are ranked by aggregate stability and novelty signals.
             </p>
           </div>
           
@@ -192,7 +148,7 @@ const Results = () => {
 
         {/* Results Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {generatedMaterials.map((material) => (
+          {processedMaterials.map((material) => (
             <MaterialCard key={material.id} material={material} />
           ))}
         </div>

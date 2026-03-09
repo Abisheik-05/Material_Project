@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sliders, Zap, Shield, Thermometer, FlaskConical } from 'lucide-react';
+import { Sliders, Zap, Shield, Thermometer, FlaskConical, Loader2 } from 'lucide-react';
+import { materialService } from '../services/api';
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     bandgap: 2.5,
     stability: 'Medium',
@@ -16,10 +18,17 @@ const Dashboard = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In a real app, you would pass formData to state or API
-    navigate('/results', { state: { parameters: formData } });
+    setLoading(true);
+    try {
+      const result = await materialService.generateMaterials(formData);
+      navigate('/results', { state: { materials: result.materials, parameters: formData } });
+    } catch (error) {
+      alert("Failed to connect to the backend server. Please ensure the server is running.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -132,10 +141,15 @@ const Dashboard = () => {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full mt-8 group relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(52,211,153,0.5)]"
+              disabled={loading}
+              className={`w-full mt-8 group relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(52,211,153,0.5)] ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
             >
-              <FlaskConical className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-              Generate Materials
+              {loading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <FlaskConical className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+              )}
+              {loading ? 'Synthesizing Materials...' : 'Generate Materials'}
             </button>
           </form>
         </div>
