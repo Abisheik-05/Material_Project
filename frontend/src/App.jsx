@@ -6,6 +6,8 @@ import Dashboard from './pages/Dashboard';
 import Results from './pages/Results';
 import MaterialDetails from './pages/MaterialDetails';
 import About from './pages/About';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
               <Route path="/results" element={<Results />} />
               <Route path="/results/:id" element={<MaterialDetails />} />
               <Route path="/about" element={<About />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
             </Routes>
           </main>
 

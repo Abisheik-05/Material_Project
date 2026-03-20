@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.routes import material_routes
+from backend.routes import auth_routes
 
 app = FastAPI(
     title="MaterialAI API",
@@ -19,6 +20,7 @@ app.add_middleware(
 
 # Include routes
 app.include_router(material_routes.router)
+app.include_router(auth_routes.router)
 
 @app.get("/")
 async def root():

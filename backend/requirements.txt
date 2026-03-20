@@ -6,3 +6,6 @@ scikit-learn
 pydantic
 python-multipart
 joblib
+pymongo
+passlib[bcrypt]
+email-validator
