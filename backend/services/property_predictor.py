@@ -1,28 +1,54 @@
-import numpy as np
-from backend.utils.feature_extractor import FeatureExtractor
+import re
+import joblib
+import pandas as pd
+from pathlib import Path
 
-from typing import Dict
-from ai_models.material_model import MaterialAIModel
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "models" / "material_model.joblib"
+
+bundle = joblib.load(MODEL_PATH)
+model = bundle["model"]
+feature_columns = bundle["feature_columns"]
+
+
+def parse_composition(formula: str):
+    pattern = r"([A-Z][a-z]?)(\d*)"
+    matches = re.findall(pattern, formula)
+    composition_dict = {}
+
+    for element, count in matches:
+        count = int(count) if count else 1
+        composition_dict[element] = composition_dict.get(element, 0) + count
+
+    return composition_dict
+
+
+def extract_features(composition: str):
+    comp_dict = parse_composition(composition)
+
+    row = {col: 0 for col in feature_columns}
+    for el, count in comp_dict.items():
+        if el in row:
+            row[el] = count
+
+    if "total_atoms" in row:
+        row["total_atoms"] = sum(comp_dict.values())
+
+    return pd.DataFrame([row])
+
 
 class PropertyPredictor:
     def __init__(self):
-        self.ai_model = MaterialAIModel()
+        # Model is loaded globally in this module now
+        pass
 
-    def predict(self, composition: str) -> Dict[str, float]:
-        """
-        Predicts material properties based on composition using the ML model.
-        """
-        try:
-            prediction = self.ai_model.predict_properties(composition)
-            # Add temperature as a constant if not predicted
-            prediction["temperature"] = 300.0
-            return prediction
-        except Exception as e:
-            # Fallback to mock logic if model fails
-            print(f"ML Prediction failed: {e}")
-            return {
-                "bandgap": 1.5,
-                "stability": 0.8,
-                "conductivity": 100.0,
-                "temperature": 300.0
-            }
+    def predict(self, composition: str):
+        X = extract_features(composition)
+        pred = model.predict(X)[0]
+
+        return {
+            "bandgap": float(round(pred[0], 3)),
+            "stability": float(round(pred[1], 3)),
+            # Use max(0, x) for physical boundaries if needed
+            "conductivity": float(round(pred[2], 3)),
+        }

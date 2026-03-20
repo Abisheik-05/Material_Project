@@ -1,0 +1,786 @@
+[
+    {
+        "timestamp": "2026-03-20T11:29:44.562972",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 0.8,
+            "conductivity": 90.0
+        },
+        "top_ranked_result": {
+            "composition": "K5Na",
+            "bandgap": 1.96,
+            "stability": 0.85,
+            "conductivity": 72.86,
+            "match_score": 0.924,
+            "novelty": 0.083
+        },
+        "generated_materials": [
+            {
+                "composition": "K5Na",
+                "bandgap": 1.96,
+                "stability": 0.85,
+                "conductivity": 72.86,
+                "match_score": 0.924,
+                "novelty": 0.083
+            },
+            {
+                "composition": "Li2C",
+                "bandgap": 1.97,
+                "stability": 0.86,
+                "conductivity": 83.67,
+                "match_score": 0.92,
+                "novelty": 0.066
+            },
+            {
+                "composition": "Li3K3",
+                "bandgap": 2.18,
+                "stability": 0.87,
+                "conductivity": 63.62,
+                "match_score": 0.917,
+                "novelty": 0.106
+            },
+            {
+                "composition": "Na2N5",
+                "bandgap": 1.96,
+                "stability": 0.86,
+                "conductivity": 62.43,
+                "match_score": 0.913,
+                "novelty": 0.106
+            },
+            {
+                "composition": "N4Li5C4",
+                "bandgap": 1.96,
+                "stability": 0.87,
+                "conductivity": 90.3,
+                "match_score": 0.912,
+                "novelty": 0.065
+            },
+            {
+                "composition": "Si3Li5Na4",
+                "bandgap": 1.81,
+                "stability": 0.86,
+                "conductivity": 81.97,
+                "match_score": 0.908,
+                "novelty": 0.083
+            },
+            {
+                "composition": "C3N4",
+                "bandgap": 2.59,
+                "stability": 0.89,
+                "conductivity": 63.7,
+                "match_score": 0.905,
+                "novelty": 0.144
+            },
+            {
+                "composition": "K4NLi3",
+                "bandgap": 1.76,
+                "stability": 0.86,
+                "conductivity": 89.31,
+                "match_score": 0.905,
+                "novelty": 0.08
+            },
+            {
+                "composition": "K3N3",
+                "bandgap": 2.23,
+                "stability": 0.88,
+                "conductivity": 54.71,
+                "match_score": 0.905,
+                "novelty": 0.131
+            },
+            {
+                "composition": "K5Si2O2C",
+                "bandgap": 2.19,
+                "stability": 0.89,
+                "conductivity": 81.96,
+                "match_score": 0.904,
+                "novelty": 0.095
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T11:32:37.724443",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 0.8,
+            "conductivity": 90.0
+        },
+        "top_ranked_result": {
+            "composition": "K2C2N2Li4",
+            "bandgap": 2.15,
+            "stability": 0.87,
+            "conductivity": 84.91,
+            "match_score": 0.922,
+            "novelty": 0.068
+        },
+        "generated_materials": [
+            {
+                "composition": "K2C2N2Li4",
+                "bandgap": 2.15,
+                "stability": 0.87,
+                "conductivity": 84.91,
+                "match_score": 0.922,
+                "novelty": 0.068
+            },
+            {
+                "composition": "Si4O3Li3",
+                "bandgap": 2.24,
+                "stability": 0.87,
+                "conductivity": 70.46,
+                "match_score": 0.922,
+                "novelty": 0.095
+            },
+            {
+                "composition": "N2Li3Si",
+                "bandgap": 2.15,
+                "stability": 0.86,
+                "conductivity": 54.26,
+                "match_score": 0.918,
+                "novelty": 0.123
+            },
+            {
+                "composition": "KLi3",
+                "bandgap": 2.33,
+                "stability": 0.87,
+                "conductivity": 53.67,
+                "match_score": 0.915,
+                "novelty": 0.132
+            },
+            {
+                "composition": "OLi",
+                "bandgap": 2.15,
+                "stability": 0.87,
+                "conductivity": 59.38,
+                "match_score": 0.914,
+                "novelty": 0.114
+            },
+            {
+                "composition": "LiNa2",
+                "bandgap": 2.39,
+                "stability": 0.88,
+                "conductivity": 59.16,
+                "match_score": 0.911,
+                "novelty": 0.129
+            },
+            {
+                "composition": "O5C",
+                "bandgap": 2.48,
+                "stability": 0.89,
+                "conductivity": 76.65,
+                "match_score": 0.909,
+                "novelty": 0.119
+            },
+            {
+                "composition": "CK3",
+                "bandgap": 2.54,
+                "stability": 0.89,
+                "conductivity": 77.82,
+                "match_score": 0.909,
+                "novelty": 0.123
+            },
+            {
+                "composition": "Na2N2",
+                "bandgap": 2.34,
+                "stability": 0.86,
+                "conductivity": 40.7,
+                "match_score": 0.907,
+                "novelty": 0.163
+            },
+            {
+                "composition": "C3N3Si2",
+                "bandgap": 2.29,
+                "stability": 0.89,
+                "conductivity": 82.63,
+                "match_score": 0.907,
+                "novelty": 0.099
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T11:35:57.465265",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 0.8,
+            "conductivity": 90.0
+        },
+        "top_ranked_result": {
+            "composition": "ON5Li3K2",
+            "bandgap": 1.77,
+            "stability": 0.84,
+            "conductivity": 81.48,
+            "match_score": 0.916,
+            "novelty": 0.088
+        },
+        "generated_materials": [
+            {
+                "composition": "ON5Li3K2",
+                "bandgap": 1.77,
+                "stability": 0.84,
+                "conductivity": 81.48,
+                "match_score": 0.916,
+                "novelty": 0.088
+            },
+            {
+                "composition": "C4Li2Si2",
+                "bandgap": 1.93,
+                "stability": 0.87,
+                "conductivity": 91.73,
+                "match_score": 0.91,
+                "novelty": 0.066
+            },
+            {
+                "composition": "Si2Li3Na5",
+                "bandgap": 1.81,
+                "stability": 0.86,
+                "conductivity": 81.97,
+                "match_score": 0.908,
+                "novelty": 0.083
+            },
+            {
+                "composition": "K5Li2O2",
+                "bandgap": 1.83,
+                "stability": 0.86,
+                "conductivity": 68.88,
+                "match_score": 0.907,
+                "novelty": 0.101
+            },
+            {
+                "composition": "Si2N4Na2Li",
+                "bandgap": 1.78,
+                "stability": 0.86,
+                "conductivity": 84.59,
+                "match_score": 0.906,
+                "novelty": 0.083
+            },
+            {
+                "composition": "C4Li3",
+                "bandgap": 1.76,
+                "stability": 0.86,
+                "conductivity": 91.23,
+                "match_score": 0.905,
+                "novelty": 0.079
+            },
+            {
+                "composition": "N5OK2Li5",
+                "bandgap": 1.64,
+                "stability": 0.84,
+                "conductivity": 77.98,
+                "match_score": 0.904,
+                "novelty": 0.087
+            },
+            {
+                "composition": "K5Si4",
+                "bandgap": 1.8,
+                "stability": 0.87,
+                "conductivity": 74.2,
+                "match_score": 0.9,
+                "novelty": 0.099
+            },
+            {
+                "composition": "N4Si3O4",
+                "bandgap": 1.77,
+                "stability": 0.87,
+                "conductivity": 88.68,
+                "match_score": 0.899,
+                "novelty": 0.085
+            },
+            {
+                "composition": "C2Li3Si5",
+                "bandgap": 2.05,
+                "stability": 0.89,
+                "conductivity": 100.26,
+                "match_score": 0.899,
+                "novelty": 0.08
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T11:37:01.355763",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 0.8,
+            "conductivity": 90.0
+        },
+        "top_ranked_result": {
+            "composition": "Na3Li",
+            "bandgap": 2.27,
+            "stability": 0.86,
+            "conductivity": 65.97,
+            "match_score": 0.93,
+            "novelty": 0.1
+        },
+        "generated_materials": [
+            {
+                "composition": "Na3Li",
+                "bandgap": 2.27,
+                "stability": 0.86,
+                "conductivity": 65.97,
+                "match_score": 0.93,
+                "novelty": 0.1
+            },
+            {
+                "composition": "Li2OK2",
+                "bandgap": 2.32,
+                "stability": 0.86,
+                "conductivity": 59.13,
+                "match_score": 0.928,
+                "novelty": 0.117
+            },
+            {
+                "composition": "Na4Li",
+                "bandgap": 2.28,
+                "stability": 0.87,
+                "conductivity": 64.78,
+                "match_score": 0.921,
+                "novelty": 0.107
+            },
+            {
+                "composition": "O3Li3Si2C2",
+                "bandgap": 1.98,
+                "stability": 0.86,
+                "conductivity": 80.52,
+                "match_score": 0.92,
+                "novelty": 0.071
+            },
+            {
+                "composition": "C2ONa2N3",
+                "bandgap": 2.18,
+                "stability": 0.87,
+                "conductivity": 67.92,
+                "match_score": 0.919,
+                "novelty": 0.097
+            },
+            {
+                "composition": "ONa3NC3",
+                "bandgap": 2.08,
+                "stability": 0.87,
+                "conductivity": 71.92,
+                "match_score": 0.916,
+                "novelty": 0.089
+            },
+            {
+                "composition": "NaC5N4O2",
+                "bandgap": 2.02,
+                "stability": 0.85,
+                "conductivity": 50.57,
+                "match_score": 0.914,
+                "novelty": 0.131
+            },
+            {
+                "composition": "Na3CLi4",
+                "bandgap": 1.88,
+                "stability": 0.86,
+                "conductivity": 80.13,
+                "match_score": 0.913,
+                "novelty": 0.079
+            },
+            {
+                "composition": "NaSi4Li3",
+                "bandgap": 1.81,
+                "stability": 0.86,
+                "conductivity": 81.97,
+                "match_score": 0.908,
+                "novelty": 0.083
+            },
+            {
+                "composition": "O2C5Si5",
+                "bandgap": 2.58,
+                "stability": 0.89,
+                "conductivity": 69.84,
+                "match_score": 0.907,
+                "novelty": 0.135
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T11:41:16.792801",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 0.8,
+            "conductivity": 90.0
+        },
+        "top_ranked_result": {
+            "composition": "N4O2C4",
+            "bandgap": 2.21,
+            "stability": 0.85,
+            "conductivity": 56.06,
+            "match_score": 0.929,
+            "novelty": 0.118
+        },
+        "generated_materials": [
+            {
+                "composition": "N4O2C4",
+                "bandgap": 2.21,
+                "stability": 0.85,
+                "conductivity": 56.06,
+                "match_score": 0.929,
+                "novelty": 0.118
+            },
+            {
+                "composition": "OK2Li5",
+                "bandgap": 2.0,
+                "stability": 0.86,
+                "conductivity": 74.51,
+                "match_score": 0.92,
+                "novelty": 0.08
+            },
+            {
+                "composition": "Li5K3",
+                "bandgap": 2.12,
+                "stability": 0.87,
+                "conductivity": 76.28,
+                "match_score": 0.919,
+                "novelty": 0.081
+            },
+            {
+                "composition": "LiSiN2",
+                "bandgap": 2.2,
+                "stability": 0.86,
+                "conductivity": 51.63,
+                "match_score": 0.917,
+                "novelty": 0.13
+            },
+            {
+                "composition": "Li2C4N3",
+                "bandgap": 2.03,
+                "stability": 0.87,
+                "conductivity": 86.6,
+                "match_score": 0.916,
+                "novelty": 0.066
+            },
+            {
+                "composition": "LiSiN",
+                "bandgap": 2.41,
+                "stability": 0.88,
+                "conductivity": 66.41,
+                "match_score": 0.915,
+                "novelty": 0.118
+            },
+            {
+                "composition": "K3O2C4",
+                "bandgap": 2.29,
+                "stability": 0.88,
+                "conductivity": 73.64,
+                "match_score": 0.915,
+                "novelty": 0.1
+            },
+            {
+                "composition": "C2Li4N3",
+                "bandgap": 1.96,
+                "stability": 0.87,
+                "conductivity": 90.5,
+                "match_score": 0.912,
+                "novelty": 0.065
+            },
+            {
+                "composition": "Li4Na2C5Si",
+                "bandgap": 1.81,
+                "stability": 0.86,
+                "conductivity": 85.73,
+                "match_score": 0.908,
+                "novelty": 0.078
+            },
+            {
+                "composition": "Na2Li4C5",
+                "bandgap": 1.91,
+                "stability": 0.87,
+                "conductivity": 81.51,
+                "match_score": 0.908,
+                "novelty": 0.08
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T11:50:26.292613",
+        "constraints": {
+            "bandgap": 3.2,
+            "stability": 0.6,
+            "conductivity": 1.0
+        },
+        "top_ranked_result": {
+            "composition": "LiO2",
+            "bandgap": 2.5,
+            "stability": 0.86,
+            "conductivity": 30.92,
+            "match_score": 0.598,
+            "novelty": 0.2
+        },
+        "generated_materials": [
+            {
+                "composition": "LiO2",
+                "bandgap": 2.5,
+                "stability": 0.86,
+                "conductivity": 30.92,
+                "match_score": 0.598,
+                "novelty": 0.2
+            },
+            {
+                "composition": "NaSi2Li2",
+                "bandgap": 2.36,
+                "stability": 0.87,
+                "conductivity": 58.39,
+                "match_score": 0.548,
+                "novelty": 0.124
+            },
+            {
+                "composition": "N4K4O3",
+                "bandgap": 2.14,
+                "stability": 0.87,
+                "conductivity": 57.16,
+                "match_score": 0.544,
+                "novelty": 0.119
+            },
+            {
+                "composition": "ONa4",
+                "bandgap": 2.43,
+                "stability": 0.89,
+                "conductivity": 52.79,
+                "match_score": 0.543,
+                "novelty": 0.15
+            },
+            {
+                "composition": "O2K5",
+                "bandgap": 2.18,
+                "stability": 0.87,
+                "conductivity": 62.6,
+                "match_score": 0.539,
+                "novelty": 0.108
+            },
+            {
+                "composition": "NaNC",
+                "bandgap": 2.54,
+                "stability": 0.89,
+                "conductivity": 60.56,
+                "match_score": 0.536,
+                "novelty": 0.144
+            },
+            {
+                "composition": "C3N5Na2",
+                "bandgap": 2.11,
+                "stability": 0.87,
+                "conductivity": 63.84,
+                "match_score": 0.536,
+                "novelty": 0.105
+            },
+            {
+                "composition": "Si4K",
+                "bandgap": 2.22,
+                "stability": 0.89,
+                "conductivity": 62.0,
+                "match_score": 0.529,
+                "novelty": 0.124
+            },
+            {
+                "composition": "SiC4",
+                "bandgap": 3.16,
+                "stability": 0.92,
+                "conductivity": 57.85,
+                "match_score": 0.524,
+                "novelty": 0.198
+            },
+            {
+                "composition": "Si5N",
+                "bandgap": 2.33,
+                "stability": 0.91,
+                "conductivity": 56.57,
+                "match_score": 0.524,
+                "novelty": 0.155
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T12:04:55.891151",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 0.6,
+            "conductivity": 89.0
+        },
+        "top_ranked_result": {
+            "composition": "Li2O",
+            "bandgap": 1.58,
+            "stability": 0.83,
+            "conductivity": 84.29,
+            "match_score": 0.752,
+            "novelty": 0.064
+        },
+        "generated_materials": [
+            {
+                "composition": "Li2O",
+                "bandgap": 1.58,
+                "stability": 0.83,
+                "conductivity": 84.29,
+                "match_score": 0.752,
+                "novelty": 0.064
+            },
+            {
+                "composition": "Li4C4",
+                "bandgap": 1.55,
+                "stability": 0.84,
+                "conductivity": 97.02,
+                "match_score": 0.742,
+                "novelty": 0.075
+            },
+            {
+                "composition": "LiC3O2",
+                "bandgap": 2.35,
+                "stability": 0.86,
+                "conductivity": 47.29,
+                "match_score": 0.734,
+                "novelty": 0.146
+            },
+            {
+                "composition": "C2Li2Na3",
+                "bandgap": 1.88,
+                "stability": 0.86,
+                "conductivity": 80.13,
+                "match_score": 0.733,
+                "novelty": 0.079
+            },
+            {
+                "composition": "Li2Na3",
+                "bandgap": 2.13,
+                "stability": 0.86,
+                "conductivity": 47.14,
+                "match_score": 0.732,
+                "novelty": 0.141
+            },
+            {
+                "composition": "SiK4",
+                "bandgap": 2.14,
+                "stability": 0.87,
+                "conductivity": 74.83,
+                "match_score": 0.727,
+                "novelty": 0.084
+            },
+            {
+                "composition": "Si3K3",
+                "bandgap": 2.11,
+                "stability": 0.87,
+                "conductivity": 66.33,
+                "match_score": 0.726,
+                "novelty": 0.1
+            },
+            {
+                "composition": "Li3Na4",
+                "bandgap": 1.65,
+                "stability": 0.86,
+                "conductivity": 70.71,
+                "match_score": 0.726,
+                "novelty": 0.115
+            },
+            {
+                "composition": "O3NC4",
+                "bandgap": 2.25,
+                "stability": 0.87,
+                "conductivity": 56.71,
+                "match_score": 0.726,
+                "novelty": 0.122
+            },
+            {
+                "composition": "CLi4Si3",
+                "bandgap": 1.97,
+                "stability": 0.87,
+                "conductivity": 91.03,
+                "match_score": 0.725,
+                "novelty": 0.063
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-03-20T12:05:17.396279",
+        "constraints": {
+            "bandgap": 2.5,
+            "stability": 2.0,
+            "conductivity": 70.0
+        },
+        "top_ranked_result": {
+            "composition": "C4K2",
+            "bandgap": 3.02,
+            "stability": 0.93,
+            "conductivity": 55.74,
+            "match_score": 0.0,
+            "novelty": 0.186
+        },
+        "generated_materials": [
+            {
+                "composition": "C4K2",
+                "bandgap": 3.02,
+                "stability": 0.93,
+                "conductivity": 55.74,
+                "match_score": 0.0,
+                "novelty": 0.186
+            },
+            {
+                "composition": "Na5O2Cu4",
+                "bandgap": 1.59,
+                "stability": 0.83,
+                "conductivity": 3573.82,
+                "match_score": 0.0,
+                "novelty": 0.243
+            },
+            {
+                "composition": "Cu4Na4C2Si5",
+                "bandgap": 1.66,
+                "stability": 0.87,
+                "conductivity": 3596.18,
+                "match_score": 0.0,
+                "novelty": 0.242
+            },
+            {
+                "composition": "C2Na4",
+                "bandgap": 2.74,
+                "stability": 0.91,
+                "conductivity": 52.62,
+                "match_score": 0.0,
+                "novelty": 0.179
+            },
+            {
+                "composition": "Si2C",
+                "bandgap": 3.07,
+                "stability": 0.95,
+                "conductivity": 75.37,
+                "match_score": 0.0,
+                "novelty": 0.163
+            },
+            {
+                "composition": "C2Fe2K4",
+                "bandgap": 1.87,
+                "stability": 0.87,
+                "conductivity": 297.83,
+                "match_score": 0.0,
+                "novelty": 0.145
+            },
+            {
+                "composition": "Fe3Na5",
+                "bandgap": 1.72,
+                "stability": 0.84,
+                "conductivity": 263.24,
+                "match_score": 0.0,
+                "novelty": 0.136
+            },
+            {
+                "composition": "Li2Na2Cu5",
+                "bandgap": 1.34,
+                "stability": 0.84,
+                "conductivity": 3689.22,
+                "match_score": 0.0,
+                "novelty": 0.212
+            },
+            {
+                "composition": "Al4K3",
+                "bandgap": 0.7,
+                "stability": 0.94,
+                "conductivity": 17726.6,
+                "match_score": 0.0,
+                "novelty": 0.143
+            },
+            {
+                "composition": "Li2Al4Fe3Si4",
+                "bandgap": 0.6,
+                "stability": 0.94,
+                "conductivity": 17838.24,
+                "match_score": 0.0,
+                "novelty": 0.132
+            }
+        ]
+    }
+]

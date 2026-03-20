@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { 
   ArrowLeft, FlaskConical, Activity, Zap, 
   ShieldAlert, Sparkles, Share2, Download, Hexagon, Layers
@@ -26,26 +26,6 @@ const mockMaterial = {
   color: "emerald"
 };
 
-// Mock chart data showing property distribution vs known materials
-const propertyChartData = [
-  { name: 'Bandgap', value: mockMaterial.properties.bandgap, baseline: 1.2 },
-  { name: 'Stability', value: mockMaterial.properties.stability * 3, baseline: 2.5 },
-  { name: 'Novelty', value: mockMaterial.properties.novelty * 4, baseline: 1.5 },
-  { name: 'Density', value: mockMaterial.properties.density, baseline: 3.1 },
-];
-
-const similarMaterials = [
-  { name: "LiFePO4", similarity: "94%" },
-  { name: "NaMnPO4", similarity: "87%" },
-  { name: "Na3V2(PO4)3", similarity: "82%" },
-];
-
-// Novelty Score Radial Chart Data
-const noveltyData = [
-  { name: 'Baseline', uv: 100, fill: '#1e293b' },
-  { name: 'Score', uv: mockMaterial.properties.novelty * 100, fill: '#34d399' }
-];
-
 const PropertyCard = ({ icon: Icon, label, value, unit, colorClass }) => (
   <div className="bg-[#151e32]/50 border border-white/5 rounded-2xl p-5 flex items-center gap-4 hover:bg-[#151e32]/80 transition-colors">
     <div className={`p-3 rounded-xl bg-white/5 ${colorClass}`}>
@@ -62,9 +42,49 @@ const PropertyCard = ({ icon: Icon, label, value, unit, colorClass }) => (
 
 const MaterialDetails = () => {
   const { id } = useParams();
+  const location = useLocation();
+  const parameters = location.state?.parameters;
+  const stateMaterial = location.state?.material;
   
-  // In a real app, use `id` to fetch material details. We'll just use the mock data here.
-  const material = mockMaterial;
+  const getExplanation = () => {
+    if (!parameters || !stateMaterial) return `A novel candidate material identified for potential applications based on multi-objective optimization.`;
+    const targetBg = parseFloat(parameters.bandgap);
+    const bgDiff = Math.abs(stateMaterial.bandgap - targetBg);
+    const bgText = bgDiff < 0.3 ? `exceptionally close to target bandgap (${parameters.bandgap}eV)` : `with a bandgap of ${stateMaterial.bandgap.toFixed(2)}eV`;
+    return `A strong candidate material synthesized dynamically because it is ${bgText} and closely matches your target stability of ${parameters.stability}.`;
+  };
+
+  const material = stateMaterial ? {
+    id: stateMaterial.id,
+    name: stateMaterial.name,
+    formula: "Predictive Synthesis Material",
+    description: getExplanation(),
+    properties: {
+      bandgap: stateMaterial.bandgap.toFixed(2),
+      formationEnergy: -2.35,
+      stability: stateMaterial.stability.toFixed(2),
+      novelty: stateMaterial.novelty !== undefined ? stateMaterial.novelty : stateMaterial.score,
+      match_score: stateMaterial.match_score !== undefined ? stateMaterial.match_score : stateMaterial.score,
+      conductivity: stateMaterial.conductivity,
+      density: 3.42,
+    },
+    color: stateMaterial.color || "emerald"
+  } : mockMaterial;
+
+  const targetBg = parameters ? parseFloat(parameters.bandgap) : 1.2;
+  const targetStab = parameters && parameters.stability ? parseFloat(parameters.stability) * 3 : 2.4;
+
+  const propertyChartData = [
+    { name: 'Bandgap', value: typeof material.properties.bandgap === 'number' ? material.properties.bandgap : parseFloat(material.properties.bandgap), target: targetBg },
+    { name: 'Stability', value: (typeof material.properties.stability === 'number' ? material.properties.stability : parseFloat(material.properties.stability)) * 3, target: targetStab },
+    { name: 'Novelty', value: material.properties.novelty * 4, target: 1.5 },
+    { name: 'Density', value: material.properties.density, target: 3.1 },
+  ];
+
+  const noveltyData = [
+    { name: 'Baseline', uv: 100, fill: '#1e293b' },
+    { name: 'Score', uv: material.properties.novelty * 100, fill: '#34d399' }
+  ];
 
   return (
     <div className="pt-24 pb-20 min-h-screen relative z-10">
@@ -137,7 +157,7 @@ const MaterialDetails = () => {
 
             {/* Performance Chart */}
             <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
-              <h3 className="text-lg font-semibold text-white mb-6">Property Profile (vs. Baseline)</h3>
+              <h3 className="text-lg font-semibold text-white mb-6">Property Profile (Predicted vs Target)</h3>
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={propertyChartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
@@ -149,8 +169,8 @@ const MaterialDetails = () => {
                       itemStyle={{ color: '#fff' }}
                     />
                     <Legend />
-                    <Line type="monotone" dataKey="value" name="Predicted" stroke="#34d399" strokeWidth={3} dot={{r: 6, fill: '#34d399'}} activeDot={{ r: 8 }} />
-                    <Line type="monotone" dataKey="baseline" name="Known Avg Baseline" stroke="#6b7280" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                    <Line type="monotone" dataKey="value" name="Predicted Properties" stroke="#34d399" strokeWidth={3} dot={{r: 6, fill: '#34d399'}} activeDot={{ r: 8 }} />
+                    <Line type="monotone" dataKey="target" name="Target Constraints" stroke="#6b7280" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -190,14 +210,12 @@ const MaterialDetails = () => {
             <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
               <h3 className="text-lg font-semibold text-white mb-4">Similar Known Materials</h3>
               <ul className="space-y-3">
-                {similarMaterials.map((sim, idx) => (
-                  <li key={idx} className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
-                    <span className="font-mono text-gray-300 text-sm">{sim.name}</span>
-                    <span className="text-xs font-semibold inline-flex items-center px-2 py-1 rounded bg-blue-500/10 text-blue-400">
-                      {sim.similarity} match
-                    </span>
-                  </li>
-                ))}
+                <li className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
+                  <span className="font-mono text-gray-300 text-sm">Target Matches</span>
+                  <span className="text-xs font-semibold inline-flex items-center px-2 py-1 rounded bg-blue-500/10 text-blue-400">
+                    High similarity
+                  </span>
+                </li>
               </ul>
               <button className="w-full mt-4 text-xs text-gray-400 hover:text-white transition-colors underline underline-offset-2">
                 View all structural neighbors

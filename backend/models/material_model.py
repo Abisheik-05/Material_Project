@@ -17,7 +17,9 @@ class GeneratedMaterial(BaseModel):
     composition: str
     bandgap: float
     stability: float
-    score: float
+    conductivity: float
+    match_score: float
+    novelty: float
 
 class MaterialGenerateResponse(BaseModel):
     materials: List[GeneratedMaterial]

@@ -6,10 +6,11 @@ import { materialService } from '../services/api';
 const Dashboard = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const [formData, setFormData] = useState({
     bandgap: 2.5,
-    stability: 'Medium',
-    conductivity: 'Medium',
+    stability: 0.8,
+    conductivity: 90.0,
     temperature: ''
   });
 
@@ -21,11 +22,28 @@ const Dashboard = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
+
+    // Validation
+    if (formData.temperature && parseFloat(formData.temperature) < 0) {
+      setError("Temperature cannot be negative.");
+      setLoading(false);
+      return;
+    }
+
     try {
-      const result = await materialService.generateMaterials(formData);
+      const payload = {
+        bandgap: parseFloat(formData.bandgap),
+        stability: parseFloat(formData.stability),
+        conductivity: parseFloat(formData.conductivity),
+      };
+
+      // We only include temperature if backend supports it later. Currently omitted.
+
+      const result = await materialService.generateMaterials(payload);
       navigate('/results', { state: { materials: result.materials, parameters: formData } });
-    } catch (error) {
-      alert("Failed to connect to the backend server. Please ensure the server is running.");
+    } catch (err) {
+      setError("Failed to connect to the prediction API. Please ensure the backend server is running.");
     } finally {
       setLoading(false);
     }
@@ -42,11 +60,19 @@ const Dashboard = () => {
               Material Discovery Engine
             </h1>
             <p className="text-gray-400 text-sm">
-              Input the desired physical and chemical properties to generate novel candidate materials.
+              Input the desired physical and chemical properties to generate candidate materials.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">
+            {/* Error Message */}
+            {error && (
+              <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-3 text-red-400 text-sm">
+                <Shield className="w-5 h-5 shrink-0" />
+                {error}
+              </div>
+            )}
+
             {/* Bandgap Slider */}
             <div className="space-y-3">
               <label className="flex items-center justify-between text-sm font-medium text-gray-300">
@@ -82,16 +108,14 @@ const Dashboard = () => {
                   Stability Class
                 </label>
                 <div className="relative">
-                  <select
+                  <input
+                    type="number"
+                    step="0.01"
                     name="stability"
                     value={formData.stability}
                     onChange={handleChange}
-                    className="w-full bg-[#0b1121] border border-white/10 text-white text-sm rounded-xl focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 block p-3.5 appearance-none cursor-pointer"
-                  >
-                    <option value="Low">Low Stability</option>
-                    <option value="Medium">Medium Stability</option>
-                    <option value="High">High Stability</option>
-                  </select>
+                    className="w-full bg-[#0b1121] border border-white/10 text-white text-sm rounded-xl focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 block p-3.5"
+                  />
                   <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-gray-400">
                     <Sliders className="w-4 h-4" />
                   </div>
@@ -105,16 +129,14 @@ const Dashboard = () => {
                   Conductivity
                 </label>
                 <div className="relative">
-                  <select
+                  <input
+                    type="number"
+                    step="0.1"
                     name="conductivity"
                     value={formData.conductivity}
                     onChange={handleChange}
-                    className="w-full bg-[#0b1121] border border-white/10 text-white text-sm rounded-xl focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 block p-3.5 appearance-none cursor-pointer"
-                  >
-                    <option value="Low">Insulator (Low)</option>
-                    <option value="Medium">Semiconductor (Medium)</option>
-                    <option value="High">Conductor (High)</option>
-                  </select>
+                    className="w-full bg-[#0b1121] border border-white/10 text-white text-sm rounded-xl focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 block p-3.5"
+                  />
                   <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-gray-400">
                     <Sliders className="w-4 h-4" />
                   </div>
@@ -149,7 +171,7 @@ const Dashboard = () => {
               ) : (
                 <FlaskConical className="w-5 h-5 group-hover:rotate-12 transition-transform" />
               )}
-              {loading ? 'Synthesizing Materials...' : 'Generate Materials'}
+              {loading ? 'Generating Materials...' : 'Generate Materials'}
             </button>
           </form>
         </div>
