@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Local Test",
+    "email": "localtest_20260324@example.com",
+    "password": "$2b$12$ZzlfNyJLZJ7.c2aHJHow2egbxEwjHe21dhiKWWTVQELlEilnwVz86"
+  },
+  {
+    "name": "Abiram",
+    "email": "abiram@gmail.com",
+    "password": "$2b$12$APxpT4zAmp6.3le4zwPefeb6EFieNznpMcFHWINNL1VtShCDJ3znq"
+  }
+]

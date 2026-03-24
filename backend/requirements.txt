@@ -8,4 +8,6 @@ python-multipart
 joblib
 pymongo
 passlib[bcrypt]
+bcrypt
+python-jose[cryptography]
 email-validator

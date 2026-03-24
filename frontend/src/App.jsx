@@ -9,6 +9,8 @@ import About from './pages/About';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
+import ProtectedRoute from './components/ProtectedRoute';
+
 function App() {
   return (
     <Router>
@@ -25,9 +27,21 @@ function App() {
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/results" element={<Results />} />
-              <Route path="/results/:id" element={<MaterialDetails />} />
+              <Route path="/dashboard" element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              } />
+              <Route path="/results" element={
+                <ProtectedRoute>
+                  <Results />
+                </ProtectedRoute>
+              } />
+              <Route path="/results/:id" element={
+                <ProtectedRoute>
+                  <MaterialDetails />
+                </ProtectedRoute>
+              } />
               <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />

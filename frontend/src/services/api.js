@@ -1,13 +1,14 @@
-const API_URL = 'http://localhost:8000';
+const API_URL = 'http://127.0.0.1:8000';
 
 export const materialService = {
   generateMaterials: async (payload) => {
     try {
-
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_URL}/generate-material`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(payload),
       });
@@ -25,10 +26,12 @@ export const materialService = {
 
   predictProperties: async (composition) => {
     try {
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_URL}/predict`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({ composition }),
       });
@@ -80,6 +83,7 @@ export const authService = {
 
       const data = await response.json();
       localStorage.setItem('user', JSON.stringify(data.user));
+      localStorage.setItem('token', data.access_token);
       return data;
     } catch (error) {
       throw error;
@@ -88,6 +92,7 @@ export const authService = {
   
   logoutUser: () => {
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
   },
   
   getCurrentUser: () => {

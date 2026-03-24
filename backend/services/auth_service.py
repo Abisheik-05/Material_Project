@@ -28,6 +28,20 @@ def register_user(user_data: UserRegister):
     users_collection.insert_one(new_user)
     return {"message": "User registered successfully"}
 
+from jose import JWTError, jwt
+from datetime import datetime, timedelta
+
+SECRET_KEY = "your-secret-key-change-this-in-production"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 hours
+
+def create_access_token(data: dict):
+    to_encode = data.copy()
+    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+
 def authenticate_user(user_data: UserLogin):
     user = users_collection.find_one({"email": user_data.email})
     if not user:
@@ -36,10 +50,14 @@ def authenticate_user(user_data: UserLogin):
     if not verify_password(user_data.password, user["password"]):
         raise HTTPException(status_code=401, detail="Invalid email or password")
         
+    access_token = create_access_token(data={"sub": user["email"]})
+    
     return {
         "message": "Login successful",
         "user": {
             "name": user["name"],
             "email": user["email"]
-        }
+        },
+        "access_token": access_token,
+        "token_type": "bearer"
     }
