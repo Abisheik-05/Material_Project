@@ -1,15 +1,32 @@
 const API_URL = 'http://127.0.0.1:8000';
 
+const getAuthHeaders = () => {
+  const token = localStorage.getItem('token');
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`
+  };
+};
+
+const getStoredUserEmail = () => {
+  const userStr = localStorage.getItem('user');
+  if (!userStr) return null;
+
+  try {
+    const user = JSON.parse(userStr);
+    return user?.email || null;
+  } catch (error) {
+    console.error('Failed to parse stored user:', error);
+    return null;
+  }
+};
+
 export const materialService = {
   generateMaterials: async (payload) => {
     try {
-      const token = localStorage.getItem('token');
       const response = await fetch(`${API_URL}/generate-material`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
+        headers: getAuthHeaders(),
         body: JSON.stringify(payload),
       });
 
@@ -26,13 +43,9 @@ export const materialService = {
 
   predictProperties: async (composition) => {
     try {
-      const token = localStorage.getItem('token');
       const response = await fetch(`${API_URL}/predict`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
+        headers: getAuthHeaders(),
         body: JSON.stringify({ composition }),
       });
 
@@ -43,6 +56,45 @@ export const materialService = {
       return await response.json();
     } catch (error) {
       console.error('API Error:', error);
+      throw error;
+    }
+  },
+
+  saveResults: async (payload) => {
+    try {
+      const response = await fetch(`${API_URL}/save-results`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.detail || 'Failed to save generated results');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Save Results Error:', error);
+      throw error;
+    }
+  },
+
+  getUserHistory: async (email) => {
+    try {
+      const response = await fetch(`${API_URL}/history/${encodeURIComponent(email)}`, {
+        method: 'GET',
+        headers: getAuthHeaders(),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.detail || 'Failed to fetch history');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('History Error:', error);
       throw error;
     }
   }
@@ -99,5 +151,7 @@ export const authService = {
     const userStr = localStorage.getItem('user');
     if (userStr) return JSON.parse(userStr);
     return null;
-  }
+  },
+
+  getCurrentUserEmail: () => getStoredUserEmail()
 };

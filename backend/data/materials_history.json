@@ -1,0 +1,412 @@
+[
+  {
+    "user_email": "abiram@gmail.com",
+    "input_parameters": {
+      "bandgap": 3.8,
+      "stability": 0.7,
+      "conductivity": 89.0
+    },
+    "generated_materials": [
+      {
+        "composition": "C3K4Na4Li2",
+        "bandgap": 3.751,
+        "stability": 0.743,
+        "conductivity": 116.696,
+        "score": 0.951
+      },
+      {
+        "composition": "Li4CK2",
+        "bandgap": 3.346,
+        "stability": 0.743,
+        "conductivity": 116.67,
+        "score": 0.933
+      },
+      {
+        "composition": "N4C4",
+        "bandgap": 3.29,
+        "stability": 0.768,
+        "conductivity": 116.664,
+        "score": 0.912
+      },
+      {
+        "composition": "N4C2",
+        "bandgap": 3.29,
+        "stability": 0.768,
+        "conductivity": 116.664,
+        "score": 0.912
+      },
+      {
+        "composition": "K4C5Li5Si2",
+        "bandgap": 3.483,
+        "stability": 0.787,
+        "conductivity": 108.869,
+        "score": 0.906
+      },
+      {
+        "composition": "Si2NNa3",
+        "bandgap": 3.464,
+        "stability": 0.787,
+        "conductivity": 30.702,
+        "score": 0.869
+      },
+      {
+        "composition": "Na2CLi",
+        "bandgap": 3.529,
+        "stability": 0.852,
+        "conductivity": 116.387,
+        "score": 0.844
+      },
+      {
+        "composition": "N4Si",
+        "bandgap": 2.854,
+        "stability": 0.788,
+        "conductivity": 30.725,
+        "score": 0.841
+      },
+      {
+        "composition": "K3LiNa5",
+        "bandgap": 2.339,
+        "stability": 0.739,
+        "conductivity": 48.98,
+        "score": 0.84
+      },
+      {
+        "composition": "Si4K2",
+        "bandgap": 2.945,
+        "stability": 0.802,
+        "conductivity": 30.698,
+        "score": 0.838
+      }
+    ],
+    "created_at": "2026-03-24T07:57:09.447334+00:00",
+    "_id": "f90794fe-ddf3-4e7a-a54e-cf47fe07b19b"
+  },
+  {
+    "user_email": "abiram@gmail.com",
+    "input_parameters": {
+      "bandgap": 0.5,
+      "stability": 0.8,
+      "conductivity": 90.0
+    },
+    "generated_materials": [
+      {
+        "composition": "NLi3",
+        "bandgap": 1.11,
+        "stability": 0.728,
+        "conductivity": 48.411,
+        "score": 0.891
+      },
+      {
+        "composition": "Li3N5",
+        "bandgap": 1.47,
+        "stability": 0.73,
+        "conductivity": 49.013,
+        "score": 0.869
+      },
+      {
+        "composition": "Li5K",
+        "bandgap": 1.597,
+        "stability": 0.852,
+        "conductivity": 49.005,
+        "score": 0.868
+      },
+      {
+        "composition": "Li2K4",
+        "bandgap": 1.722,
+        "stability": 0.739,
+        "conductivity": 48.997,
+        "score": 0.854
+      },
+      {
+        "composition": "K3N",
+        "bandgap": 1.31,
+        "stability": 0.677,
+        "conductivity": 48.382,
+        "score": 0.843
+      },
+      {
+        "composition": "Li3Na",
+        "bandgap": 1.899,
+        "stability": 0.847,
+        "conductivity": 48.439,
+        "score": 0.843
+      },
+      {
+        "composition": "K4N5",
+        "bandgap": 1.714,
+        "stability": 0.69,
+        "conductivity": 48.979,
+        "score": 0.828
+      },
+      {
+        "composition": "N4K2",
+        "bandgap": 1.714,
+        "stability": 0.69,
+        "conductivity": 48.979,
+        "score": 0.828
+      },
+      {
+        "composition": "Li5Na3",
+        "bandgap": 2.246,
+        "stability": 0.853,
+        "conductivity": 48.988,
+        "score": 0.81
+      },
+      {
+        "composition": "Li4Na5",
+        "bandgap": 2.246,
+        "stability": 0.853,
+        "conductivity": 48.988,
+        "score": 0.81
+      }
+    ],
+    "created_at": "2026-03-24T07:57:41.389886+00:00",
+    "_id": "adf07510-fbf8-48a2-a5e1-282c99e78eef"
+  },
+  {
+    "user_email": "abiram@gmail.com",
+    "input_parameters": {
+      "bandgap": 1.8,
+      "stability": 0.98,
+      "conductivity": 50.0
+    },
+    "generated_materials": [
+      {
+        "composition": "Na3Li4",
+        "bandgap": 2.246,
+        "stability": 0.853,
+        "conductivity": 48.988,
+        "score": 0.865
+      },
+      {
+        "composition": "Li2Na4",
+        "bandgap": 2.246,
+        "stability": 0.853,
+        "conductivity": 48.988,
+        "score": 0.865
+      },
+      {
+        "composition": "NaSi4",
+        "bandgap": 3.485,
+        "stability": 0.927,
+        "conductivity": 30.695,
+        "score": 0.818
+      },
+      {
+        "composition": "Na4Si4",
+        "bandgap": 3.549,
+        "stability": 0.926,
+        "conductivity": 30.694,
+        "score": 0.812
+      },
+      {
+        "composition": "K5Si4",
+        "bandgap": 2.945,
+        "stability": 0.802,
+        "conductivity": 30.698,
+        "score": 0.784
+      },
+      {
+        "composition": "KN3",
+        "bandgap": 1.231,
+        "stability": 0.764,
+        "conductivity": 48.389,
+        "score": 0.777
+      },
+      {
+        "composition": "Li2CNa2",
+        "bandgap": 3.675,
+        "stability": 0.859,
+        "conductivity": 116.7,
+        "score": 0.765
+      },
+      {
+        "composition": "NaK5",
+        "bandgap": 2.465,
+        "stability": 0.752,
+        "conductivity": 48.954,
+        "score": 0.762
+      },
+      {
+        "composition": "Si4C3Na4",
+        "bandgap": 4.058,
+        "stability": 0.928,
+        "conductivity": 108.895,
+        "score": 0.759
+      },
+      {
+        "composition": "LiN4",
+        "bandgap": 1.452,
+        "stability": 0.731,
+        "conductivity": 49.013,
+        "score": 0.749
+      }
+    ],
+    "created_at": "2026-03-24T08:21:19.846799+00:00",
+    "_id": "9f67734c-34b4-45ea-ab53-221238d5fb52"
+  },
+  {
+    "user_email": "abiram@gmail.com",
+    "input_parameters": {
+      "bandgap": 3.2,
+      "stability": 0.8,
+      "conductivity": 90.0
+    },
+    "generated_materials": [
+      {
+        "composition": "NKSi2C2",
+        "bandgap": 3.574,
+        "stability": 0.788,
+        "conductivity": 108.877,
+        "score": 0.957
+      },
+      {
+        "composition": "N4SiC2",
+        "bandgap": 3.574,
+        "stability": 0.788,
+        "conductivity": 108.877,
+        "score": 0.957
+      },
+      {
+        "composition": "C5Li5",
+        "bandgap": 3.291,
+        "stability": 0.856,
+        "conductivity": 116.673,
+        "score": 0.939
+      },
+      {
+        "composition": "Na4C3N4",
+        "bandgap": 3.712,
+        "stability": 0.77,
+        "conductivity": 116.69,
+        "score": 0.937
+      },
+      {
+        "composition": "Na4K5Li3Si",
+        "bandgap": 3.37,
+        "stability": 0.783,
+        "conductivity": 30.703,
+        "score": 0.904
+      },
+      {
+        "composition": "C2O",
+        "bandgap": 3.772,
+        "stability": 0.876,
+        "conductivity": 69.519,
+        "score": 0.902
+      },
+      {
+        "composition": "Si5N",
+        "bandgap": 2.898,
+        "stability": 0.787,
+        "conductivity": 30.724,
+        "score": 0.901
+      },
+      {
+        "composition": "K3Na3",
+        "bandgap": 2.465,
+        "stability": 0.752,
+        "conductivity": 48.954,
+        "score": 0.898
+      },
+      {
+        "composition": "KC5",
+        "bandgap": 3.45,
+        "stability": 0.896,
+        "conductivity": 116.662,
+        "score": 0.898
+      },
+      {
+        "composition": "N3C3K3",
+        "bandgap": 3.336,
+        "stability": 0.692,
+        "conductivity": 116.661,
+        "score": 0.889
+      }
+    ],
+    "created_at": "2026-03-24T08:35:12.600608+00:00",
+    "_id": "16a71bd4-47a8-406c-a552-6cd6ff8aa53a"
+  },
+  {
+    "user_email": "abiram@gmail.com",
+    "input_parameters": {
+      "bandgap": 2.8,
+      "stability": 0.889,
+      "conductivity": 90.667
+    },
+    "generated_materials": [
+      {
+        "composition": "KNa",
+        "bandgap": 2.021,
+        "stability": 0.891,
+        "conductivity": 62.473,
+        "score": 0.916
+      },
+      {
+        "composition": "Na3C5Li5",
+        "bandgap": 3.7,
+        "stability": 0.858,
+        "conductivity": 116.7,
+        "score": 0.902
+      },
+      {
+        "composition": "C3Na2",
+        "bandgap": 3.85,
+        "stability": 0.9,
+        "conductivity": 116.689,
+        "score": 0.892
+      },
+      {
+        "composition": "Na2Si3Li3",
+        "bandgap": 3.442,
+        "stability": 0.882,
+        "conductivity": 30.722,
+        "score": 0.886
+      },
+      {
+        "composition": "CLiNa3Si2",
+        "bandgap": 3.926,
+        "stability": 0.885,
+        "conductivity": 108.908,
+        "score": 0.886
+      },
+      {
+        "composition": "Si3Na",
+        "bandgap": 3.334,
+        "stability": 0.928,
+        "conductivity": 30.183,
+        "score": 0.884
+      },
+      {
+        "composition": "Na2Si3",
+        "bandgap": 3.485,
+        "stability": 0.927,
+        "conductivity": 30.695,
+        "score": 0.878
+      },
+      {
+        "composition": "OCNa4",
+        "bandgap": 4.018,
+        "stability": 0.882,
+        "conductivity": 69.678,
+        "score": 0.876
+      },
+      {
+        "composition": "Na3Si5",
+        "bandgap": 3.549,
+        "stability": 0.926,
+        "conductivity": 30.694,
+        "score": 0.874
+      },
+      {
+        "composition": "Na2Si3C4",
+        "bandgap": 4.058,
+        "stability": 0.928,
+        "conductivity": 108.895,
+        "score": 0.867
+      }
+    ],
+    "created_at": "2026-03-24T08:47:11.051698+00:00",
+    "_id": "e8731b02-9f47-41bd-9a11-f4cca0c62129"
+  }
+]

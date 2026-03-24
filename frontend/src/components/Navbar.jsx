@@ -52,6 +52,7 @@ const Navbar = () => {
               {currentUser ? (
                 <>
                   <Link to="/dashboard" className="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium">Discover Materials</Link>
+                  <Link to="/history" className="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium">History</Link>
                   <div className="flex items-center gap-4 ml-4 pl-4 border-l border-white/10">
                     <span className="text-sm font-medium text-emerald-400 flex items-center gap-2">
                        <User className="w-4 h-4"/> {currentUser.name}
@@ -59,9 +60,6 @@ const Navbar = () => {
                     <button onClick={handleLogout} className="text-gray-400 hover:text-red-400 transition-colors" title="Logout">
                       <LogOut className="w-5 h-5" />
                     </button>
-                    <Link to="/dashboard" className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.5)] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]">
-                      Launch App
-                    </Link>
                   </div>
                 </>
               ) : (
@@ -101,13 +99,11 @@ const Navbar = () => {
           {currentUser ? (
             <>
               <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md transition-colors">Discover Materials</Link>
+              <Link to="/history" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md transition-colors">History</Link>
               <div className="px-3 py-3 border-t border-white/10 mt-2 flex justify-between items-center text-emerald-400">
                 <span className="flex items-center gap-2"><User className="w-4 h-4"/> {currentUser.name}</span>
                 <button onClick={handleLogout} className="text-gray-400 hover:text-red-400 w-auto text-sm p-2 bg-white/5 rounded-md">Logout</button>
               </div>
-              <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block text-center w-full mt-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg transition-colors">
-                Launch App
-              </Link>
             </>
           ) : (
             <>

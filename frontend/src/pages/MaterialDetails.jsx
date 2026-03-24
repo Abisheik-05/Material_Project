@@ -8,6 +8,7 @@ import {
   ResponsiveContainer, RadialBarChart, RadialBar, 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend
 } from 'recharts';
+import Material3DViewer from '../components/Material3DViewer';
 
 // Mock data (in a real app, this would be fetched based on the ID)
 const mockMaterial = {
@@ -174,6 +175,20 @@ const MaterialDetails = () => {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
+            </div>
+
+            {/* 3D Visualization */}
+            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-white">3D Material Visualization</h3>
+                  <p className="text-xs text-gray-500 mt-1">Interactive mock structure for {material.name || material.formula}</p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
+                  Orbit + Zoom enabled
+                </span>
+              </div>
+              <Material3DViewer formula={material.name || material.formula || 'Fe2O3'} />
             </div>
           </div>
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Sliders, Zap, Shield, Thermometer, FlaskConical, Loader2 } from 'lucide-react';
-import { materialService } from '../services/api';
+import { authService, materialService } from '../services/api';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -41,6 +41,26 @@ const Dashboard = () => {
       // We only include temperature if backend supports it later. Currently omitted.
 
       const result = await materialService.generateMaterials(payload);
+      const userEmail = authService.getCurrentUserEmail();
+
+      if (userEmail) {
+        try {
+          await materialService.saveResults({
+            user_email: userEmail,
+            input_parameters: payload,
+            generated_materials: result.materials.map((material) => ({
+              composition: material.composition,
+              bandgap: material.bandgap,
+              stability: material.stability,
+              conductivity: material.conductivity,
+              score: material.match_score ?? material.score ?? 0,
+            })),
+          });
+        } catch (saveError) {
+          console.error('History save failed:', saveError);
+        }
+      }
+
       navigate('/results', { state: { materials: result.materials, parameters: formData } });
     } catch (err) {
       setError("Failed to connect to the prediction API. Please ensure the backend server is running.");

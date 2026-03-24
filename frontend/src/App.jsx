@@ -8,6 +8,7 @@ import MaterialDetails from './pages/MaterialDetails';
 import About from './pages/About';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import History from './pages/History';
 
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -35,6 +36,11 @@ function App() {
               <Route path="/results" element={
                 <ProtectedRoute>
                   <Results />
+                </ProtectedRoute>
+              } />
+              <Route path="/history" element={
+                <ProtectedRoute>
+                  <History />
                 </ProtectedRoute>
               } />
               <Route path="/results/:id" element={
