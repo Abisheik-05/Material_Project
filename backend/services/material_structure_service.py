@@ -6,6 +6,7 @@ from typing import Dict, List, Tuple
 
 from dotenv import load_dotenv
 from mp_api.client import MPRester
+from pymatgen.analysis.local_env import CrystalNN
 
 
 class MissingAPIKeyError(Exception):
@@ -62,7 +63,8 @@ def mock_structure(composition: str) -> Dict[str, List[Dict[str, float]]]:
 
     atoms = _normalize_and_center(atoms)
     bbox = _bbox_from_atoms(atoms)
-    return {"atoms": atoms, "bbox": bbox, "source": "mock"}
+    bonds = _build_simple_bonds(atoms, neighbors_per_atom=2)
+    return {"atoms": atoms, "bonds": bonds, "bbox": bbox, "source": "mock"}
 
 
 def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]]:
@@ -159,12 +161,14 @@ def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]
         ]
         atoms = _normalize_and_center(atoms)
         bbox = _bbox_from_atoms(atoms)
+        bonds = _extract_crystalnn_bonds(structure, atom_count=len(atoms))
     except Exception as exc:  # noqa: BLE001
         print(f"Failed to parse structure for {composition}: {exc}")
         return mock_structure(composition)
 
     return {
         "atoms": atoms,
+        "bonds": bonds,
         "bbox": bbox,
         "source": "mp",
         "is_real": is_real,
@@ -211,3 +215,84 @@ def _bbox_from_atoms(atoms: List[Dict[str, float]]) -> Dict[str, Dict[str, float
             "z": max(a["z"] for a in atoms),
         },
     }
+
+
+def _extract_crystalnn_bonds(
+    structure,
+    atom_count: int,
+    max_distance: float = 3.0,
+    max_bonds_per_atom: int = 4,
+) -> List[Dict[str, int]]:
+    """
+    Use CrystalNN for chemically meaningful neighbors.
+    Falls back to an empty list if CrystalNN cannot evaluate the structure.
+    """
+    cnn = CrystalNN()
+    candidate_edges: Dict[Tuple[int, int], float] = {}
+    degree = [0] * atom_count
+    bonds: List[Dict[str, int]] = []
+    try:
+        for i in range(atom_count):
+            neighbors = cnn.get_nn_info(structure, i)
+            for neighbor in neighbors:
+                j = int(neighbor["site_index"])
+                if i == j:
+                    continue
+                el1 = structure[i].species_string
+                el2 = structure[j].species_string
+                # Remove same-element neighbors (e.g., Na-Na, K-K).
+                if el1 == el2:
+                    continue
+                dist = float(structure.get_distance(i, j))
+                if dist > max_distance:
+                    continue
+                a = min(i, j)
+                b = max(i, j)
+                key = (a, b)
+                if key not in candidate_edges or dist < candidate_edges[key]:
+                    candidate_edges[key] = dist
+    except Exception as exc:  # noqa: BLE001
+        print(f"CrystalNN bond extraction failed: {exc}")
+        return []
+
+    # Prefer local/shorter edges while limiting coordination per atom.
+    for (a, b), _dist in sorted(candidate_edges.items(), key=lambda item: item[1]):
+        if degree[a] >= max_bonds_per_atom or degree[b] >= max_bonds_per_atom:
+            continue
+        degree[a] += 1
+        degree[b] += 1
+        bonds.append({"a": a, "b": b})
+    return bonds
+
+
+def _build_simple_bonds(
+    atoms: List[Dict[str, float]],
+    neighbors_per_atom: int = 2,
+    max_distance: float = 3.0,
+) -> List[Dict[str, int]]:
+    """
+    Lightweight fallback bonds based on nearest neighbors.
+    """
+    if len(atoms) < 2:
+        return []
+    edges = set()
+    for i in range(len(atoms)):
+        dists = []
+        for j in range(len(atoms)):
+            if i == j:
+                continue
+            if atoms[i]["element"] == atoms[j]["element"]:
+                continue
+            dx = atoms[i]["x"] - atoms[j]["x"]
+            dy = atoms[i]["y"] - atoms[j]["y"]
+            dz = atoms[i]["z"] - atoms[j]["z"]
+            dist = math.sqrt(dx * dx + dy * dy + dz * dz)
+            if dist > max_distance:
+                continue
+            dists.append((dist, j))
+        dists.sort(key=lambda x: x[0])
+        for _, j in dists[:neighbors_per_atom]:
+            a = min(i, j)
+            b = max(i, j)
+            edges.add((a, b))
+    return [{"a": a, "b": b} for a, b in sorted(edges)]

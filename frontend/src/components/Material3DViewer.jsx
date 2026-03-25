@@ -1,6 +1,7 @@
 import React from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Sphere, PerspectiveCamera, Text, Billboard, Line } from '@react-three/drei';
+import { OrbitControls, Sphere, PerspectiveCamera, Text, Billboard } from '@react-three/drei';
+import * as THREE from 'three';
 import { materialService } from '../services/api';
 
 const baseColorMap = {
@@ -40,8 +41,38 @@ const RotatingGroup = ({ children }) => {
   return <group ref={groupRef}>{children}</group>;
 };
 
+const BondCylinder = ({ start, end, color = '#f8fafc', radius = 0.045, opacity = 0.55 }) => {
+  const { midpoint, quat, length } = React.useMemo(() => {
+    const s = new THREE.Vector3(start[0], start[1], start[2]);
+    const e = new THREE.Vector3(end[0], end[1], end[2]);
+    const d = e.clone().sub(s);
+    const l = d.length();
+    const m = s.clone().add(e).multiplyScalar(0.5);
+    const q = new THREE.Quaternion();
+    if (l > 0) {
+      q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+    }
+    return { midpoint: m, quat: q, length: l };
+  }, [start, end]);
+
+  if (!length) return null;
+
+  return (
+    <mesh
+      position={[midpoint.x, midpoint.y, midpoint.z]}
+      quaternion={[quat.x, quat.y, quat.z, quat.w]}
+      castShadow
+      receiveShadow
+    >
+      <cylinderGeometry args={[radius, radius, length, 10]} />
+      <meshStandardMaterial color={color} emissive="#dbe4ee" emissiveIntensity={0.12} roughness={0.14} metalness={0.9} />
+    </mesh>
+  );
+};
+
 const Material3DViewer = ({ formula = 'Fe2O3' }) => {
   const [atoms, setAtoms] = React.useState([]);
+  const [apiBonds, setApiBonds] = React.useState([]);
   const [bbox, setBbox] = React.useState(null);
   const [source, setSource] = React.useState('');
   const [isReal, setIsReal] = React.useState(false);
@@ -57,6 +88,7 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
         const data = await materialService.getMaterialStructure(formula);
         if (isMounted) {
           setAtoms(data.atoms || []);
+          setApiBonds(data.bonds || []);
           setBbox(data.bbox || null);
           setSource(data.source || '');
           setIsReal(Boolean(data.is_real));
@@ -66,6 +98,7 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
         if (isMounted) {
           setError(err.message || 'Failed to load structure');
           setAtoms([]);
+          setApiBonds([]);
           setBbox(null);
           setSource('');
           setIsReal(false);
@@ -91,6 +124,19 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
     if (!displayAtoms.length) return [];
     // For very large structures, skip bonds to avoid clutter/perf issues
     if (displayAtoms.length > 120) return [];
+
+    // Prefer scientifically extracted bonds from backend when available.
+    if (apiBonds.length) {
+      return apiBonds
+        .filter((b) => Number.isInteger(b.a) && Number.isInteger(b.b))
+        .filter((b) => b.a >= 0 && b.b >= 0 && b.a < displayAtoms.length && b.b < displayAtoms.length)
+        .map((b) => ({
+          key: `${b.a}-${b.b}`,
+          a: displayAtoms[b.a],
+          b: displayAtoms[b.b],
+        }));
+    }
+
     const neighborsPerAtom = 2;
     const edges = new Map();
 
@@ -122,7 +168,7 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
     }
 
     return Array.from(edges.values());
-  }, [displayAtoms]);
+  }, [displayAtoms, apiBonds]);
 
   const legend = React.useMemo(() => {
     const counts = displayAtoms.reduce((acc, atom) => {
@@ -155,16 +201,13 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
 
           <RotatingGroup>
           {bonds.map((bond) => (
-            <Line
+            <BondCylinder
               key={bond.key}
-              points={[
-                [bond.a.x, bond.a.y, bond.a.z],
-                [bond.b.x, bond.b.y, bond.b.z],
-              ]}
-              color="#d1d5db"
-              lineWidth={1}
-              transparent
-              opacity={0.5}
+              start={[bond.a.x, bond.a.y, bond.a.z]}
+              end={[bond.b.x, bond.b.y, bond.b.z]}
+              color="#f8fafc"
+              radius={0.07}
+              opacity={0.55}
             />
           ))}
 
