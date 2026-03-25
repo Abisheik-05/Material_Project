@@ -9,6 +9,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend
 } from 'recharts';
 import Material3DViewer from '../components/Material3DViewer';
+import { materialService } from '../services/api';
 
 // Mock data (in a real app, this would be fetched based on the ID)
 const mockMaterial = {
@@ -46,6 +47,15 @@ const MaterialDetails = () => {
   const location = useLocation();
   const parameters = location.state?.parameters;
   const stateMaterial = location.state?.material;
+  const [neighbors, setNeighbors] = React.useState([]);
+  const [neighborsOpen, setNeighborsOpen] = React.useState(false);
+  const [neighborsLoading, setNeighborsLoading] = React.useState(false);
+  const [neighborsError, setNeighborsError] = React.useState('');
+
+  // Always start the page at the top when navigating here from Results
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }, []);
   
   const getExplanation = () => {
     if (!parameters || !stateMaterial) return `A novel candidate material identified for potential applications based on multi-objective optimization.`;
@@ -71,6 +81,21 @@ const MaterialDetails = () => {
     },
     color: stateMaterial.color || "emerald"
   } : mockMaterial;
+
+  const handleViewNeighbors = async () => {
+    if (!material?.name && !material?.formula) return;
+    setNeighborsError('');
+    setNeighborsLoading(true);
+    try {
+      const response = await materialService.getStructuralNeighbors(material.name || material.formula);
+      setNeighbors(response.neighbors || []);
+      setNeighborsOpen(true);
+    } catch (error) {
+      setNeighborsError(error.message || 'Failed to load structural neighbors');
+    } finally {
+      setNeighborsLoading(false);
+    }
+  };
 
   const targetBg = parameters ? parseFloat(parameters.bandgap) : 1.2;
   const targetStab = parameters && parameters.stability ? parseFloat(parameters.stability) * 3 : 2.4;
@@ -225,21 +250,74 @@ const MaterialDetails = () => {
             <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
               <h3 className="text-lg font-semibold text-white mb-4">Similar Known Materials</h3>
               <ul className="space-y-3">
-                <li className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
-                  <span className="font-mono text-gray-300 text-sm">Target Matches</span>
-                  <span className="text-xs font-semibold inline-flex items-center px-2 py-1 rounded bg-blue-500/10 text-blue-400">
-                    High similarity
-                  </span>
-                </li>
+                {(neighbors.length ? neighbors.slice(0, 3) : [
+                  { composition: material.name || material.formula || 'Target', similarity: 0.92, bandgap: material.properties.bandgap, stability: material.properties.stability }
+                ]).map((item, idx) => (
+                  <li key={`${item.composition}-${idx}`} className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
+                    <div className="flex flex-col">
+                      <span className="font-mono text-gray-200 text-sm">{item.composition}</span>
+                      <span className="text-[11px] text-gray-500">BG {item.bandgap} eV · Stability {item.stability}</span>
+                    </div>
+                    <span className="text-xs font-semibold inline-flex items-center px-2 py-1 rounded bg-blue-500/10 text-blue-400">
+                      {(item.similarity * 100 || 92).toFixed(0)}% match
+                    </span>
+                  </li>
+                ))}
               </ul>
-              <button className="w-full mt-4 text-xs text-gray-400 hover:text-white transition-colors underline underline-offset-2">
-                View all structural neighbors
+              {neighborsError && (
+                <p className="mt-3 text-xs text-red-400">{neighborsError}</p>
+              )}
+              <button
+                onClick={handleViewNeighbors}
+                disabled={neighborsLoading}
+                className="w-full mt-4 text-xs text-gray-400 hover:text-white transition-colors underline underline-offset-2 disabled:opacity-60"
+              >
+                {neighborsLoading ? 'Fetching structural neighbors...' : 'View all structural neighbors'}
               </button>
             </div>
           </div>
 
         </div>
       </div>
+
+      {neighborsOpen && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center px-4 z-50">
+          <div className="bg-[#0b1121] border border-white/10 rounded-2xl shadow-2xl w-full max-w-2xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-gray-500">Structural neighbors</p>
+                <h4 className="text-xl font-semibold text-white">
+                  {material.name || material.formula}
+                </h4>
+              </div>
+              <button
+                onClick={() => setNeighborsOpen(false)}
+                className="text-gray-400 hover:text-white text-sm px-3 py-1 rounded-lg border border-white/10 hover:border-white/30 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="max-h-[60vh] overflow-y-auto px-6 py-4 space-y-3">
+              {neighbors.length === 0 && (
+                <p className="text-sm text-gray-400">No structural neighbors found yet.</p>
+              )}
+              {neighbors.map((n) => (
+                <div key={n.composition} className="p-3 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between">
+                  <div>
+                    <p className="font-mono text-white text-sm">{n.composition}</p>
+                    <p className="text-xs text-gray-500">Bandgap {n.bandgap} eV · Stability {n.stability} · Conductivity {n.conductivity}</p>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-sm font-semibold text-emerald-400">{(n.similarity * 100).toFixed(1)}%</span>
+                    <p className="text-[11px] text-gray-500">similarity</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

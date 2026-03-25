@@ -1,31 +1,17 @@
-import React, { useMemo } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Sphere, Line, PerspectiveCamera, Text, Billboard } from '@react-three/drei';
+import React from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, Sphere, PerspectiveCamera, Text, Billboard, Line } from '@react-three/drei';
+import { materialService } from '../services/api';
 
 const baseColorMap = {
-  Fe: '#f59e0b', // orange
-  O: '#ef4444',  // red
-  Si: '#3b82f6', // blue
-  C: '#9ca3af',  // gray
-  N: '#22c55e',  // green
-  K: '#a855f7',  // purple
-  Na: '#f87171', // coral
-  Li: '#38bdf8', // cyan
-};
-
-const hexToRgb = (hex) => {
-  const clean = hex.replace('#', '');
-  const bigint = parseInt(clean, 16);
-  return {
-    r: (bigint >> 16) & 255,
-    g: (bigint >> 8) & 255,
-    b: bigint & 255,
-  };
-};
-
-const luminance = (hex) => {
-  const { r, g, b } = hexToRgb(hex);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  Fe: '#f59e0b',
+  O: '#ef4444',
+  Si: '#3b82f6',
+  C: '#9ca3af',
+  N: '#22c55e',
+  K: '#a855f7',
+  Na: '#f87171',
+  Li: '#38bdf8',
 };
 
 const hashColor = (str) => {
@@ -39,58 +25,107 @@ const hashColor = (str) => {
 
 const getColorForElement = (element) => baseColorMap[element] || hashColor(element);
 
-const seededRandom = (seed) => {
-  let s = seed;
-  return () => {
-    s = (s * 9301 + 49297) % 233280;
-    return s / 233280;
-  };
+const atomicRadius = {
+  H: 0.25, C: 0.7, N: 0.65, O: 0.6, Na: 1.8, K: 2.2, Si: 1.1, Fe: 1.2,
 };
 
-const parseComposition = (formula) => {
-  const regex = /([A-Z][a-z]?)(\d*)/g;
-  const parts = [];
-  let match;
-  while ((match = regex.exec(formula)) !== null) {
-    const element = match[1];
-    const count = parseInt(match[2] || '1', 10);
-    parts.push({ element, count });
-  }
-  return parts.length ? parts : [{ element: 'X', count: 1 }];
-};
+const RotatingGroup = ({ children }) => {
+  const groupRef = React.useRef(null);
 
-const generateAtoms = (formula) => {
-  const parts = parseComposition(formula);
-  const seed = [...formula].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) || 1;
-  const rand = seededRandom(seed);
-
-  const atoms = [];
-  parts.forEach(({ element, count }) => {
-    for (let i = 0; i < count; i += 1) {
-      atoms.push({
-        element,
-        x: (rand() - 0.5) * 4,
-        y: (rand() - 0.5) * 4,
-        z: (rand() - 0.5) * 4,
-      });
-    }
+  useFrame((_, delta) => {
+    if (!groupRef.current) return;
+    groupRef.current.rotation.y += delta * 0.08;
   });
-  return atoms;
-};
 
-const generateBonds = (atoms) => {
-  const bonds = [];
-  for (let i = 0; i < atoms.length - 1; i += 1) {
-    bonds.push([atoms[i], atoms[i + 1]]);
-  }
-  return bonds;
+  return <group ref={groupRef}>{children}</group>;
 };
 
 const Material3DViewer = ({ formula = 'Fe2O3' }) => {
-  const atoms = useMemo(() => generateAtoms(formula), [formula]);
-  const bonds = useMemo(() => generateBonds(atoms), [atoms]);
-  const legend = useMemo(() => {
-    const counts = atoms.reduce((acc, atom) => {
+  const [atoms, setAtoms] = React.useState([]);
+  const [bbox, setBbox] = React.useState(null);
+  const [source, setSource] = React.useState('');
+  const [isReal, setIsReal] = React.useState(false);
+  const [usedFormula, setUsedFormula] = React.useState('');
+  const [error, setError] = React.useState('');
+  const [hovered, setHovered] = React.useState(null);
+
+  React.useEffect(() => {
+    let isMounted = true;
+    const fetchStructure = async () => {
+      setError('');
+      try {
+        const data = await materialService.getMaterialStructure(formula);
+        if (isMounted) {
+          setAtoms(data.atoms || []);
+          setBbox(data.bbox || null);
+          setSource(data.source || '');
+          setIsReal(Boolean(data.is_real));
+          setUsedFormula(data.used_formula || formula);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Failed to load structure');
+          setAtoms([]);
+          setBbox(null);
+          setSource('');
+          setIsReal(false);
+          setUsedFormula(formula);
+        }
+      }
+    };
+    fetchStructure();
+    return () => { isMounted = false; };
+  }, [formula]);
+
+  const displayAtoms = React.useMemo(() => {
+    const compactFactor = 0.88;
+    return atoms.map((a) => ({
+      ...a,
+      x: a.x * compactFactor,
+      y: a.y * compactFactor,
+      z: a.z * compactFactor,
+    }));
+  }, [atoms]);
+
+  const bonds = React.useMemo(() => {
+    if (!displayAtoms.length) return [];
+    // For very large structures, skip bonds to avoid clutter/perf issues
+    if (displayAtoms.length > 120) return [];
+    const neighborsPerAtom = 2;
+    const edges = new Map();
+
+    for (let i = 0; i < displayAtoms.length; i += 1) {
+      const dists = [];
+      for (let j = 0; j < displayAtoms.length; j += 1) {
+        if (i === j) continue;
+        const dx = displayAtoms[i].x - displayAtoms[j].x;
+        const dy = displayAtoms[i].y - displayAtoms[j].y;
+        const dz = displayAtoms[i].z - displayAtoms[j].z;
+        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        dists.push({ j, dist });
+      }
+
+      dists.sort((a, b) => a.dist - b.dist);
+      const nearest = dists.slice(0, neighborsPerAtom);
+      for (const n of nearest) {
+        const a = Math.min(i, n.j);
+        const b = Math.max(i, n.j);
+        const key = `${a}-${b}`;
+        if (!edges.has(key)) {
+          edges.set(key, {
+            key,
+            a: displayAtoms[a],
+            b: displayAtoms[b],
+          });
+        }
+      }
+    }
+
+    return Array.from(edges.values());
+  }, [displayAtoms]);
+
+  const legend = React.useMemo(() => {
+    const counts = displayAtoms.reduce((acc, atom) => {
       acc[atom.element] = (acc[atom.element] || 0) + 1;
       return acc;
     }, {});
@@ -99,63 +134,95 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
       count,
       color: getColorForElement(element),
     }));
-  }, [atoms]);
+  }, [displayAtoms]);
 
   return (
     <div className="w-full bg-[#0b1121] border border-white/10 rounded-2xl overflow-hidden backdrop-blur-xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)]">
       <div className="h-[400px]">
-        <Canvas>
+        <Canvas shadows>
           <color attach="background" args={['#0b1121']} />
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[5, 5, 5]} intensity={0.8} />
-          <PerspectiveCamera makeDefault position={[6, 6, 6]} />
+          <ambientLight intensity={0.62} />
+          <directionalLight
+            position={[5, 6, 4]}
+            intensity={1.0}
+            castShadow
+            shadow-mapSize-width={1024}
+            shadow-mapSize-height={1024}
+          />
+          <pointLight position={[-3, 2, 4]} intensity={0.6} color="#c7d2fe" />
+          <PerspectiveCamera makeDefault position={[3.2, 3.2, 3.2]} />
           <OrbitControls enableDamping />
 
-          {bonds.map((pair, idx) => (
+          <RotatingGroup>
+          {bonds.map((bond) => (
             <Line
-              key={`bond-${idx}`}
+              key={bond.key}
               points={[
-                [pair[0].x, pair[0].y, pair[0].z],
-                [pair[1].x, pair[1].y, pair[1].z],
+                [bond.a.x, bond.a.y, bond.a.z],
+                [bond.b.x, bond.b.y, bond.b.z],
               ]}
-              color="#6b7280"
+              color="#d1d5db"
               lineWidth={1}
-              dashed={false}
+              transparent
+              opacity={0.5}
             />
           ))}
 
-          {atoms.map((atom, idx) => (
-            <group key={`atom-${idx}`} position={[atom.x, atom.y, atom.z]}>
-              <Sphere args={[0.2, 32, 32]}>
+          {displayAtoms.map((atom, idx) => {
+            const r = atomicRadius[atom.element] || 1;
+            // Keep element scaling, but enforce a minimum visual size
+            // so lighter/smaller elements do not become too tiny to read.
+            const visualRadius = Math.max(1.4, r);
+            const sphereRadius = 0.28 * visualRadius;
+            const labelOffset = sphereRadius * 1.25;
+            return (
+              <group
+                key={`atom-${idx}`}
+                position={[atom.x, atom.y, atom.z]}
+                onPointerOver={() => setHovered(idx)}
+                onPointerOut={() => setHovered((h) => (h === idx ? null : h))}
+              >
+              <Sphere args={[sphereRadius, 32, 32]}>
                 <meshStandardMaterial
                   color={getColorForElement(atom.element)}
                   emissive={getColorForElement(atom.element)}
-                  emissiveIntensity={0.2}
-                  roughness={0.3}
-                  metalness={0.2}
+                  emissiveIntensity={0.32}
+                  roughness={0.25}
+                  metalness={0.1}
+                  flatShading={false}
                 />
               </Sphere>
               <Billboard follow>
                 <Text
-                  position={[0, 0, 0.3]}
-                  fontSize={0.18}
-                  color={luminance(getColorForElement(atom.element)) > 0.6 ? '#0b1121' : '#e5e7eb'}
+                  position={[0, 0, labelOffset]}
+                  fontSize={0.48}
+                  color="#f8fafc"
                   anchorX="center"
                   anchorY="middle"
-                  outlineWidth={0.02}
-                  outlineColor={luminance(getColorForElement(atom.element)) > 0.6 ? '#0b1121' : '#f9fafb'}
-                  depthTest={false}
-                  renderOrder={10}
+                  fontWeight="800"
+                  outlineWidth={0.08}
+                  outlineColor="#000000"
+                  depthTest={false}  // always visible even when overlapping
+                  renderOrder={20}
                 >
                   {atom.element}
                 </Text>
               </Billboard>
             </group>
-          ))}
+            );
+          })}
+          </RotatingGroup>
         </Canvas>
       </div>
 
       <div className="flex flex-wrap gap-3 px-4 py-3 border-t border-white/10 bg-white/5">
+        {source && (
+          <span className="text-xs px-2 py-1 rounded-full border border-white/15 bg-white/5 text-gray-300">
+            {isReal
+              ? `Materials Project structure (${usedFormula || formula})`
+              : `Closest known material shown (${usedFormula || formula})`}
+          </span>
+        )}
         {legend.map(({ element, count, color }) => (
           <div
             key={element}
@@ -169,6 +236,10 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
             <span className="text-gray-400 text-xs">×{count}</span>
           </div>
         ))}
+        {error && <span className="text-xs text-red-400">{error}</span>}
+        {!displayAtoms.length && !error && (
+          <span className="text-xs text-gray-400">No structure data available.</span>
+        )}
       </div>
     </div>
   );

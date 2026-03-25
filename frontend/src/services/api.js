@@ -97,6 +97,44 @@ export const materialService = {
       console.error('History Error:', error);
       throw error;
     }
+  },
+
+  getStructuralNeighbors: async (composition) => {
+    try {
+      const response = await fetch(`${API_URL}/structural-neighbors/${encodeURIComponent(composition)}`, {
+        method: 'GET',
+        headers: getAuthHeaders(),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.detail || 'Failed to fetch structural neighbors');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Structural Neighbors Error:', error);
+      throw error;
+    }
+  },
+
+  getMaterialStructure: async (composition) => {
+    try {
+      const response = await fetch(`${API_URL}/material-structure/${encodeURIComponent(composition)}`, {
+        method: 'GET',
+        headers: getAuthHeaders(),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.detail || 'Failed to fetch material structure');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Material Structure Error:', error);
+      throw error;
+    }
   }
 };
 
