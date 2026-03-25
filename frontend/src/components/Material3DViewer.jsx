@@ -1,6 +1,6 @@
 import React from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Sphere, PerspectiveCamera, Text, Billboard } from '@react-three/drei';
+import { OrbitControls, Sphere, PerspectiveCamera, Text, Billboard, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { materialService } from '../services/api';
 
@@ -41,7 +41,7 @@ const RotatingGroup = ({ children }) => {
   return <group ref={groupRef}>{children}</group>;
 };
 
-const BondCylinder = ({ start, end, color = '#f8fafc', radius = 0.045, opacity = 0.55 }) => {
+const BondCylinder = ({ start, end, color = '#f8fafc', radius = 0.15, opacity = 1.0 }) => {
   const { midpoint, quat, length } = React.useMemo(() => {
     const s = new THREE.Vector3(start[0], start[1], start[2]);
     const e = new THREE.Vector3(end[0], end[1], end[2]);
@@ -65,14 +65,58 @@ const BondCylinder = ({ start, end, color = '#f8fafc', radius = 0.045, opacity =
       receiveShadow
     >
       <cylinderGeometry args={[radius, radius, length, 10]} />
-      <meshStandardMaterial color={color} emissive="#dbe4ee" emissiveIntensity={0.12} roughness={0.14} metalness={0.9} />
+      <meshStandardMaterial
+        color={color}
+        emissive="#dbe4ee"
+        emissiveIntensity={0.16}
+        roughness={0.08}
+        metalness={0.92}
+        transparent
+        opacity={opacity}
+      />
     </mesh>
   );
+};
+
+const UnitCell = ({ lattice }) => {
+  if (!lattice) return null;
+  const [a, b, c] = lattice;
+  const v0 = new THREE.Vector3(0, 0, 0);
+  const v1 = new THREE.Vector3(...a);
+  const v2 = new THREE.Vector3(...b);
+  const v3 = new THREE.Vector3().addVectors(v1, v2);
+  const v4 = new THREE.Vector3(...c);
+  const v5 = new THREE.Vector3().addVectors(v1, v4);
+  const v6 = new THREE.Vector3().addVectors(v2, v4);
+  const v7 = new THREE.Vector3().addVectors(v1, v2).add(v4);
+
+  const edges = [
+    [v0, v1], [v0, v2], [v0, v4],
+    [v1, v3], [v1, v5],
+    [v2, v3], [v2, v6],
+    [v4, v5], [v4, v6],
+    [v3, v7], [v5, v7], [v6, v7],
+  ];
+
+  return edges.map(([p1, p2], idx) => (
+    <Line
+      key={`cell-edge-${idx}`}
+      points={[
+        [p1.x, p1.y, p1.z],
+        [p2.x, p2.y, p2.z],
+      ]}
+      color="#334155"
+      lineWidth={1}
+      transparent
+      opacity={0.25}
+    />
+  ));
 };
 
 const Material3DViewer = ({ formula = 'Fe2O3' }) => {
   const [atoms, setAtoms] = React.useState([]);
   const [apiBonds, setApiBonds] = React.useState([]);
+  const [lattice, setLattice] = React.useState(null);
   const [bbox, setBbox] = React.useState(null);
   const [source, setSource] = React.useState('');
   const [isReal, setIsReal] = React.useState(false);
@@ -89,6 +133,7 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
         if (isMounted) {
           setAtoms(data.atoms || []);
           setApiBonds(data.bonds || []);
+          setLattice(data.lattice || null);
           setBbox(data.bbox || null);
           setSource(data.source || '');
           setIsReal(Boolean(data.is_real));
@@ -99,6 +144,7 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
           setError(err.message || 'Failed to load structure');
           setAtoms([]);
           setApiBonds([]);
+          setLattice(null);
           setBbox(null);
           setSource('');
           setIsReal(false);
@@ -185,7 +231,16 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
   return (
     <div className="w-full bg-[#0b1121] border border-white/10 rounded-2xl overflow-hidden backdrop-blur-xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)]">
       <div className="h-[400px]">
-        <Canvas shadows>
+        <Canvas
+          shadows="basic"
+          gl={{
+            antialias: true,
+          }}
+          onCreated={({ gl }) => {
+            gl.shadowMap.enabled = true;
+            gl.shadowMap.type = THREE.PCFShadowMap;
+          }}
+        >
           <color attach="background" args={['#0b1121']} />
           <ambientLight intensity={0.62} />
           <directionalLight
@@ -200,14 +255,15 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
           <OrbitControls enableDamping />
 
           <RotatingGroup>
+          <UnitCell lattice={lattice} />
           {bonds.map((bond) => (
             <BondCylinder
               key={bond.key}
               start={[bond.a.x, bond.a.y, bond.a.z]}
               end={[bond.b.x, bond.b.y, bond.b.z]}
               color="#f8fafc"
-              radius={0.07}
-              opacity={0.55}
+              radius={0.15}
+              opacity={1.0}
             />
           ))}
 
@@ -216,7 +272,7 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
             // Keep element scaling, but enforce a minimum visual size
             // so lighter/smaller elements do not become too tiny to read.
             const visualRadius = Math.max(1.4, r);
-            const sphereRadius = 0.28 * visualRadius;
+            const sphereRadius = 0.46 * visualRadius;
             const labelOffset = sphereRadius * 1.25;
             return (
               <group

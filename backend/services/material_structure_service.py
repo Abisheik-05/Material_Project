@@ -61,10 +61,18 @@ def mock_structure(composition: str) -> Dict[str, List[Dict[str, float]]]:
         y = r * math.sin(theta)
         atoms.append({"element": el, "x": x, "y": y, "z": z})
 
-    atoms = _normalize_and_center(atoms)
+    atoms, _ = _normalize_atoms_and_scale_lattice(atoms)
     bbox = _bbox_from_atoms(atoms)
     bonds = _build_simple_bonds(atoms, neighbors_per_atom=2)
-    return {"atoms": atoms, "bonds": bonds, "bbox": bbox, "source": "mock"}
+    return {
+        "atoms": atoms,
+        "bonds": bonds,
+        "bbox": bbox,
+        "lattice": None,
+        "source": "mock",
+        "is_real": False,
+        "used_formula": composition,
+    }
 
 
 def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]]:
@@ -132,6 +140,8 @@ def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]
         return mock_structure(composition)
 
     structure = docs[0].structure
+    # Build a small supercell for periodic context
+    structure = structure * (2, 2, 2)
     # Guardrail: if returned structure diverges too much from target stoichiometry or is oversized, fall back to mock
     target_counts = _counts_from_formula(composition)
     target_elements = set(target_counts.keys())
@@ -150,7 +160,7 @@ def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]
         return mock_structure(composition)
 
     try:
-        atoms = [
+        raw_atoms = [
             {
                 "element": site.species_string,
                 "x": float(site.coords[0]),
@@ -159,7 +169,8 @@ def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]
             }
             for site in structure.sites
         ]
-        atoms = _normalize_and_center(atoms)
+        lattice = structure.lattice.matrix.tolist()
+        atoms, lattice_scaled = _normalize_atoms_and_scale_lattice(raw_atoms, lattice)
         bbox = _bbox_from_atoms(atoms)
         bonds = _extract_crystalnn_bonds(structure, atom_count=len(atoms))
     except Exception as exc:  # noqa: BLE001
@@ -170,15 +181,19 @@ def get_material_structure(composition: str) -> Dict[str, List[Dict[str, float]]
         "atoms": atoms,
         "bonds": bonds,
         "bbox": bbox,
+        "lattice": lattice_scaled,
         "source": "mp",
         "is_real": is_real,
         "used_formula": used_formula,
     }
 
 
-def _normalize_and_center(atoms: List[Dict[str, float]]) -> List[Dict[str, float]]:
+def _normalize_atoms_and_scale_lattice(
+    atoms: List[Dict[str, float]],
+    lattice: List[List[float]] | None = None,
+) -> Tuple[List[Dict[str, float]], List[List[float]] | None]:
     if not atoms:
-        return atoms
+        return atoms, lattice
     cx = sum(a["x"] for a in atoms) / len(atoms)
     cy = sum(a["y"] for a in atoms) / len(atoms)
     cz = sum(a["z"] for a in atoms) / len(atoms)
@@ -197,7 +212,10 @@ def _normalize_and_center(atoms: List[Dict[str, float]]) -> List[Dict[str, float
         a["x"] *= scale
         a["y"] *= scale
         a["z"] *= scale
-    return atoms
+    scaled_lattice = None
+    if lattice:
+        scaled_lattice = [[coord * scale for coord in vec] for vec in lattice]
+    return atoms, scaled_lattice
 
 
 def _bbox_from_atoms(atoms: List[Dict[str, float]]) -> Dict[str, Dict[str, float]]:
@@ -220,8 +238,8 @@ def _bbox_from_atoms(atoms: List[Dict[str, float]]) -> Dict[str, Dict[str, float
 def _extract_crystalnn_bonds(
     structure,
     atom_count: int,
-    max_distance: float = 3.0,
-    max_bonds_per_atom: int = 4,
+    max_distance: float = 2.8,
+    max_bonds_per_atom: int = 3,
 ) -> List[Dict[str, int]]:
     """
     Use CrystalNN for chemically meaningful neighbors.
@@ -233,15 +251,10 @@ def _extract_crystalnn_bonds(
     bonds: List[Dict[str, int]] = []
     try:
         for i in range(atom_count):
-            neighbors = cnn.get_nn_info(structure, i)
+            neighbors = cnn.get_nn_info(structure, i)[:3]
             for neighbor in neighbors:
                 j = int(neighbor["site_index"])
                 if i == j:
-                    continue
-                el1 = structure[i].species_string
-                el2 = structure[j].species_string
-                # Remove same-element neighbors (e.g., Na-Na, K-K).
-                if el1 == el2:
                     continue
                 dist = float(structure.get_distance(i, j))
                 if dist > max_distance:
@@ -265,10 +278,25 @@ def _extract_crystalnn_bonds(
     return bonds
 
 
+def _empty_response(composition: str, reason: str | None = None) -> Dict[str, List[Dict[str, float]]]:
+    if reason:
+        print(f"Empty response for {composition}: {reason}")
+    return {
+        "atoms": [],
+        "bonds": [],
+        "bbox": None,
+        "lattice": None,
+        "source": "not_found",
+        "is_real": False,
+        "used_formula": composition,
+        "error": reason or "Material not found",
+    }
+
+
 def _build_simple_bonds(
     atoms: List[Dict[str, float]],
     neighbors_per_atom: int = 2,
-    max_distance: float = 3.0,
+    max_distance: float = 2.8,
 ) -> List[Dict[str, int]]:
     """
     Lightweight fallback bonds based on nearest neighbors.

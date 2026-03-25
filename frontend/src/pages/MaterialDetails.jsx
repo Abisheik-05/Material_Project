@@ -5,7 +5,7 @@ import {
   ShieldAlert, Sparkles, Share2, Download, Hexagon, Layers
 } from 'lucide-react';
 import { 
-  ResponsiveContainer, RadialBarChart, RadialBar, 
+  RadialBarChart, RadialBar, 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend
 } from 'recharts';
 import Material3DViewer from '../components/Material3DViewer';
@@ -42,6 +42,37 @@ const PropertyCard = ({ icon: Icon, label, value, unit, colorClass }) => (
   </div>
 );
 
+const useMeasuredSize = () => {
+  const ref = React.useRef(null);
+  const [size, setSize] = React.useState({ width: 0, height: 0 });
+
+  React.useEffect(() => {
+    if (!ref.current) return undefined;
+
+    const updateSize = () => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      setSize({
+        width: Math.max(0, Math.floor(rect.width)),
+        height: Math.max(0, Math.floor(rect.height)),
+      });
+    };
+
+    updateSize();
+
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(ref.current);
+    window.addEventListener('resize', updateSize);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
+  }, []);
+
+  return [ref, size];
+};
+
 const MaterialDetails = () => {
   const { id } = useParams();
   const location = useLocation();
@@ -51,6 +82,8 @@ const MaterialDetails = () => {
   const [neighborsOpen, setNeighborsOpen] = React.useState(false);
   const [neighborsLoading, setNeighborsLoading] = React.useState(false);
   const [neighborsError, setNeighborsError] = React.useState('');
+  const [lineChartRef, lineChartSize] = useMeasuredSize();
+  const [noveltyChartRef, noveltyChartSize] = useMeasuredSize();
 
   // Always start the page at the top when navigating here from Results
   React.useEffect(() => {
@@ -160,7 +193,7 @@ const MaterialDetails = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Main Properties Column */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-8 min-w-0">
             {/* Property Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <PropertyCard 
@@ -182,23 +215,28 @@ const MaterialDetails = () => {
             </div>
 
             {/* Performance Chart */}
-            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6">
+            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 min-w-0">
               <h3 className="text-lg font-semibold text-white mb-6">Property Profile (Predicted vs Target)</h3>
-              <div className="h-72 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={propertyChartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                    <XAxis dataKey="name" stroke="#9ca3af" tick={{fill: '#9ca3af'}} />
-                    <YAxis stroke="#9ca3af" tick={{fill: '#9ca3af'}} />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.1)', color: '#fff' }}
-                      itemStyle={{ color: '#fff' }}
-                    />
-                    <Legend />
-                    <Line type="monotone" dataKey="value" name="Predicted Properties" stroke="#34d399" strokeWidth={3} dot={{r: 6, fill: '#34d399'}} activeDot={{ r: 8 }} />
-                    <Line type="monotone" dataKey="target" name="Target Constraints" stroke="#6b7280" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+              <div ref={lineChartRef} className="h-72 w-full min-w-0 min-h-[18rem]">
+                {lineChartSize.width > 0 && lineChartSize.height > 0 && (
+                  <LineChart
+                    width={lineChartSize.width}
+                    height={lineChartSize.height}
+                    data={propertyChartData}
+                    margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+                  >
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                      <XAxis dataKey="name" stroke="#9ca3af" tick={{fill: '#9ca3af'}} />
+                      <YAxis stroke="#9ca3af" tick={{fill: '#9ca3af'}} />
+                      <Tooltip 
+                        contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.1)', color: '#fff' }}
+                        itemStyle={{ color: '#fff' }}
+                      />
+                      <Legend />
+                      <Line type="monotone" dataKey="value" name="Predicted Properties" stroke="#34d399" strokeWidth={3} dot={{r: 6, fill: '#34d399'}} activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="target" name="Target Constraints" stroke="#6b7280" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                   </LineChart>
-                </ResponsiveContainer>
+                )}
               </div>
             </div>
 
@@ -218,25 +256,27 @@ const MaterialDetails = () => {
           </div>
 
           {/* Sidebar Column */}
-          <div className="space-y-8">
+          <div className="space-y-8 min-w-0">
             
             {/* Novelty Score Visualization */}
-            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 flex flex-col items-center">
+            <div className="bg-[#151e32]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 flex flex-col items-center min-w-0">
               <div className="w-full flex justify-between items-center mb-2">
                 <h3 className="text-lg font-semibold text-white">Novelty Index</h3>
                 <Sparkles className="w-5 h-5 text-emerald-400" />
               </div>
               <p className="text-xs text-gray-500 w-full mb-4">Unique structural arrangement probability</p>
               
-              <div className="relative w-48 h-48">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadialBarChart 
-                    cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" 
-                    barSize={15} data={noveltyData} startAngle={90} endAngle={-270}
-                  >
-                    <RadialBar minAngle={15} background={{ fill: 'rgba(255,255,255,0.05)' }} clockWise dataKey="uv" cornerRadius={10} />
-                  </RadialBarChart>
-                </ResponsiveContainer>
+              <div ref={noveltyChartRef} className="relative w-48 h-48 min-w-[12rem] min-h-[12rem]">
+                {noveltyChartSize.width > 0 && noveltyChartSize.height > 0 && (
+                    <RadialBarChart
+                      width={noveltyChartSize.width}
+                      height={noveltyChartSize.height}
+                      cx="50%" cy="50%" innerRadius="70%" outerRadius="100%"
+                      barSize={15} data={noveltyData} startAngle={90} endAngle={-270}
+                    >
+                      <RadialBar minAngle={15} background={{ fill: 'rgba(255,255,255,0.05)' }} clockWise dataKey="uv" cornerRadius={10} />
+                    </RadialBarChart>
+                )}
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                   <span className="text-4xl font-bold text-white font-mono bg-clip-text text-transparent bg-gradient-to-br from-emerald-400 to-emerald-600">
                     {(material.properties.novelty * 100).toFixed(0)}

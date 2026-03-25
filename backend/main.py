@@ -10,12 +10,8 @@ app = FastAPI(
     version="1.0.0"
 )
 
-allowed_origins = [
-    "http://127.0.0.1:5173",
-    "http://127.0.0.1:5174",
-    "http://localhost:5173",
-    "http://localhost:5174",
-]
+# For dev, allow all origins to prevent CORS blocks from the frontend preview.
+allowed_origins = ["*"]
 
 # Configure CORS for frontend integration
 app.add_middleware(
