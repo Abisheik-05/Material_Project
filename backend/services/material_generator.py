@@ -29,10 +29,15 @@ class MaterialGenerator:
         for _, row in self.known_materials.iterrows():
             # Normalized Euclidean distance to known materials
             try:
+                # Use nested structure keys: band_gap.value, formation_energy.value, density.value
+                bandgap_val = predicted_props.get("band_gap", {}).get("value", 0) if isinstance(predicted_props.get("band_gap"), dict) else predicted_props.get("bandgap", 0)
+                stability_val = predicted_props.get("formation_energy", {}).get("value", 0) if isinstance(predicted_props.get("formation_energy"), dict) else predicted_props.get("stability", 0)
+                cond_val = predicted_props.get("density", {}).get("value", 1e-6) if isinstance(predicted_props.get("density"), dict) else predicted_props.get("conductivity", 1e-6)
+                
                 dist = (
-                    ((predicted_props["bandgap"] - row["bandgap"]) / 10)**2 +
-                    ((predicted_props["stability"] - row["stability"]))**2 +
-                    ((np.log10(max(predicted_props["conductivity"], 1e-6)) - np.log10(max(row["conductivity"], 1e-6))) / 5)**2
+                    ((bandgap_val - row.get("band_gap", row.get("bandgap", 0))) / 10)**2 +
+                    ((stability_val - row.get("formation_energy", row.get("stability", 0))))**2 +
+                    ((np.log10(max(cond_val, 1e-6)) - np.log10(max(row.get("density", row.get("conductivity", 1e-6)), 1e-6))) / 5)**2
                 )**0.5
                 if dist < min_dist:
                     min_dist = dist
@@ -62,22 +67,34 @@ class MaterialGenerator:
             comp_str = "".join(composition_parts)
             predicted = self.predictor.predict(comp_str)
             
+            # Extract values from new format (with uncertainty)
+            bandgap_val = predicted.get("band_gap", {}).get("value", 0) if isinstance(predicted.get("band_gap"), dict) else predicted.get("bandgap", 0)
+            stability_val = predicted.get("formation_energy", {}).get("value", 0) if isinstance(predicted.get("formation_energy"), dict) else predicted.get("stability", 0)
+            cond_val = predicted.get("density", {}).get("value", 1e-6) if isinstance(predicted.get("density"), dict) else predicted.get("conductivity", 1e-6)
+            
             # Calculate similarity score (1 - normalized Euclidean distance)
             # Normalize properties loosely for distance calculation
             dist = (
-                ((predicted["bandgap"] - target_properties["bandgap"]) / 10)**2 +
-                ((predicted["stability"] - target_properties["stability"]))**2 +
-                ((np.log10(max(predicted["conductivity"], 1e-6)) - np.log10(max(target_properties["conductivity"], 1e-6))) / 5)**2
+                ((bandgap_val - target_properties["bandgap"]) / 10)**2 +
+                ((stability_val - target_properties["stability"]))**2 +
+                ((np.log10(max(cond_val, 1e-6)) - np.log10(max(target_properties["conductivity"], 1e-6))) / 5)**2
             )**0.5
             
             score = max(0, 1 - dist)
-            novelty_score = self._calculate_novelty(predicted)
+            
+            # Prepare props dict for novelty calculation (use extracted values)
+            props_for_novelty = {
+                "band_gap": {"value": bandgap_val},
+                "formation_energy": {"value": stability_val},
+                "density": {"value": cond_val}
+            }
+            novelty_score = self._calculate_novelty(props_for_novelty)
             
             candidates.append(GeneratedMaterial(
                 composition=comp_str,
-                bandgap=predicted["bandgap"],
-                stability=predicted["stability"],
-                conductivity=predicted["conductivity"],
+                bandgap=bandgap_val,
+                stability=stability_val,
+                conductivity=cond_val,
                 match_score=round(float(score), 3),
                 novelty=round(float(novelty_score), 3)
             ))

@@ -113,6 +113,20 @@ const UnitCell = ({ lattice }) => {
   ));
 };
 
+const getCameraPosition = (bbox) => {
+  if (!bbox?.min || !bbox?.max) {
+    return [8, 8, 8];
+  }
+
+  const dx = bbox.max.x - bbox.min.x;
+  const dy = bbox.max.y - bbox.min.y;
+  const dz = bbox.max.z - bbox.min.z;
+  const maxSpan = Math.max(dx, dy, dz, 1);
+  const distance = Math.max(8, maxSpan * 1.8);
+
+  return [distance, distance * 0.85, distance];
+};
+
 const Material3DViewer = ({ formula = 'Fe2O3' }) => {
   const [atoms, setAtoms] = React.useState([]);
   const [apiBonds, setApiBonds] = React.useState([]);
@@ -228,6 +242,8 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
     }));
   }, [displayAtoms]);
 
+  const cameraPosition = React.useMemo(() => getCameraPosition(bbox), [bbox]);
+
   return (
     <div className="w-full bg-[#0b1121] border border-white/10 rounded-2xl overflow-hidden backdrop-blur-xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)]">
       <div className="h-[400px]">
@@ -251,8 +267,8 @@ const Material3DViewer = ({ formula = 'Fe2O3' }) => {
             shadow-mapSize-height={1024}
           />
           <pointLight position={[-3, 2, 4]} intensity={0.6} color="#c7d2fe" />
-          <PerspectiveCamera makeDefault position={[3.2, 3.2, 3.2]} />
-          <OrbitControls enableDamping />
+          <PerspectiveCamera makeDefault position={cameraPosition} />
+          <OrbitControls enableDamping target={[0, 0, 0]} />
 
           <RotatingGroup>
           <UnitCell lattice={lattice} />

@@ -1,9 +1,33 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs and errors
+*.log
+*.err
+
+# Environment variables
 .env
 backend/.env
 frontend/.env
-__pycache__/
+
+# Checkpoints
+mp_checkpoint*.json
+
+# Generated results
+results/
+
+# Optional: ignore generated datasets if they can be recreated
+# datasets/materials_cleaned.csv
+# datasets/materials_features.csv
+# datasets/materials_features_real.csv
+# datasets/materials_large.csv
+# datasets/materials_real_5k.csv
+
+# Existing project build and test artifacts
 .pytest_cache/
-*.pyc
 node_modules/
 dist/
-*.log

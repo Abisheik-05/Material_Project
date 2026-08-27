@@ -1,0 +1,80 @@
+{
+  "Fe2O3": {
+    "band_gap": {
+      "value": 0.0013,
+      "uncertainty": 0.4154,
+      "confidence": 0.294,
+      "lower_bound": -0.8128,
+      "upper_bound": 0.8155,
+      "unit": "eV"
+    },
+    "formation_energy": {
+      "value": 0.0073,
+      "uncertainty": 0.439,
+      "confidence": 0.254,
+      "lower_bound": -0.8531,
+      "upper_bound": 0.8676,
+      "unit": "eV/atom"
+    },
+    "density": {
+      "value": -0.0103,
+      "uncertainty": 0.6053,
+      "confidence": 0.0,
+      "lower_bound": -1.1967,
+      "upper_bound": 1.1762,
+      "unit": "g/cm\u00b3"
+    }
+  },
+  "BaTiO3": {
+    "band_gap": {
+      "value": 0.0013,
+      "uncertainty": 0.4154,
+      "confidence": 0.294,
+      "lower_bound": -0.8128,
+      "upper_bound": 0.8155,
+      "unit": "eV"
+    },
+    "formation_energy": {
+      "value": 0.0073,
+      "uncertainty": 0.439,
+      "confidence": 0.254,
+      "lower_bound": -0.8531,
+      "upper_bound": 0.8676,
+      "unit": "eV/atom"
+    },
+    "density": {
+      "value": -0.0103,
+      "uncertainty": 0.6053,
+      "confidence": 0.0,
+      "lower_bound": -1.1967,
+      "upper_bound": 1.1762,
+      "unit": "g/cm\u00b3"
+    }
+  },
+  "LiCoO2": {
+    "band_gap": {
+      "value": 0.0013,
+      "uncertainty": 0.4154,
+      "confidence": 0.294,
+      "lower_bound": -0.8128,
+      "upper_bound": 0.8155,
+      "unit": "eV"
+    },
+    "formation_energy": {
+      "value": 0.0073,
+      "uncertainty": 0.439,
+      "confidence": 0.254,
+      "lower_bound": -0.8531,
+      "upper_bound": 0.8676,
+      "unit": "eV/atom"
+    },
+    "density": {
+      "value": -0.0103,
+      "uncertainty": 0.6053,
+      "confidence": 0.0,
+      "lower_bound": -1.1967,
+      "upper_bound": 1.1762,
+      "unit": "g/cm\u00b3"
+    }
+  }
+}

@@ -50,22 +50,27 @@ async def structural_neighbors(
     neighbors: List[Dict[str, float]] = []
     for _, row in generator.known_materials.iterrows():
         try:
+            # Extract values from new format (with uncertainty)
+            bandgap_val = target_props.get("band_gap", {}).get("value", 0) if isinstance(target_props.get("band_gap"), dict) else target_props.get("bandgap", 0)
+            stability_val = target_props.get("formation_energy", {}).get("value", 0) if isinstance(target_props.get("formation_energy"), dict) else target_props.get("stability", 0)
+            cond_val = target_props.get("density", {}).get("value", 1e-6) if isinstance(target_props.get("density"), dict) else target_props.get("conductivity", 1e-6)
+            
             # Distance in normalized property space (bandgap, stability, conductivity)
             dist = math.sqrt(
-                ((target_props["bandgap"] - float(row["bandgap"])) / 10) ** 2 +
-                (target_props["stability"] - float(row["stability"])) ** 2 +
+                ((bandgap_val - float(row.get("band_gap", row.get("bandgap", 0)))) / 10) ** 2 +
+                (stability_val - float(row.get("formation_energy", row.get("stability", 0)))) ** 2 +
                 (
-                    math.log10(max(target_props["conductivity"], 1e-6)) -
-                    math.log10(max(float(row["conductivity"]), 1e-6))
+                    math.log10(max(cond_val, 1e-6)) -
+                    math.log10(max(float(row.get("density", row.get("conductivity", 1e-6))), 1e-6))
                 ) ** 2 / 25
             )
             similarity = max(0.0, 1.0 - dist)
 
             neighbors.append({
                 "composition": row["composition"],
-                "bandgap": float(row["bandgap"]),
-                "stability": float(row["stability"]),
-                "conductivity": float(row["conductivity"]),
+                "bandgap": float(row.get("band_gap", row.get("bandgap", 0))),
+                "stability": float(row.get("formation_energy", row.get("stability", 0))),
+                "conductivity": float(row.get("density", row.get("conductivity", 0))),
                 "similarity": round(similarity, 3),
                 "structure": mock_structure(row["composition"])["atoms"],
             })

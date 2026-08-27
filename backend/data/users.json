@@ -8,5 +8,15 @@
     "name": "Abiram",
     "email": "abiram@gmail.com",
     "password": "$2b$12$APxpT4zAmp6.3le4zwPefeb6EFieNznpMcFHWINNL1VtShCDJ3znq"
+  },
+  {
+    "name": "abi",
+    "email": "abis@gmail.com",
+    "password": "$2b$12$IfqH64Tj2Ax7QJL1JD5AjOrHcxG1fWx3AcQAb8vYfU2QI5UN9J5mS"
+  },
+  {
+    "name": "as",
+    "email": "as@gmail.com",
+    "password": "$2b$12$EVTv6Y8dyjO0g0v.hJRpn.3O0cl.YopSrY1iCz58VDOE910y7L6EC"
   }
 ]

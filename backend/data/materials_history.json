@@ -408,5 +408,333 @@
     ],
     "created_at": "2026-03-24T08:47:11.051698+00:00",
     "_id": "e8731b02-9f47-41bd-9a11-f4cca0c62129"
+  },
+  {
+    "user_email": "abis@gmail.com",
+    "input_parameters": {
+      "bandgap": 1.1,
+      "stability": 0.8,
+      "conductivity": 90.0
+    },
+    "generated_materials": [
+      {
+        "composition": "C3K4",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "C4Si3K5O5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Si3C2Cu2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "C3Na5Si3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "N5Cu4",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "SiCu3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "CN5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "CSi2N2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "O3SiN5Na2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Cu5ON2Li3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      }
+    ],
+    "created_at": "2026-07-14T04:32:04.235886+00:00",
+    "_id": "271ae16e-acbb-42df-b46c-051c559d0698"
+  },
+  {
+    "user_email": "abis@gmail.com",
+    "input_parameters": {
+      "bandgap": 3.4,
+      "stability": 0.5,
+      "conductivity": 80.0
+    },
+    "generated_materials": [
+      {
+        "composition": "Li4Na2Fe3C3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "C2O5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "N3C2K2Na4",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "CuFe4",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "NO2K",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "N3Cu4C",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Al3Na5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Al3O2Li2Cu2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Li5Na3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Fe4Na5N5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      }
+    ],
+    "created_at": "2026-07-14T04:32:42.822555+00:00",
+    "_id": "02af039c-1b66-4ce3-b899-220899e87c1e"
+  },
+  {
+    "user_email": "abis@gmail.com",
+    "input_parameters": {
+      "bandgap": 2.5,
+      "stability": 0.8,
+      "conductivity": 90.0
+    },
+    "generated_materials": [
+      {
+        "composition": "Si2C",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Li4Na2Fe5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Al3N5Na2Si3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Al3LiCu5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "KCAl3Si",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "K4C2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Fe5Cu2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "C5Cu5Li2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Cu4Na",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Li4N4Fe3K3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      }
+    ],
+    "created_at": "2026-07-14T04:33:47.012036+00:00",
+    "_id": "c63087e1-f947-44af-bdf5-e0c009d51987"
+  },
+  {
+    "user_email": "as@gmail.com",
+    "input_parameters": {
+      "bandgap": 3.3,
+      "stability": 0.8,
+      "conductivity": 90.0
+    },
+    "generated_materials": [
+      {
+        "composition": "C5Cu2Fe5K5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "K2Fe",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Na2Li2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "N5LiNa2",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "FeCu4",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Si2Fe",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "LiN4",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Cu5Al",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "K4Fe5",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      },
+      {
+        "composition": "Na2N3K2Si3",
+        "bandgap": 0.0013,
+        "stability": 0.0073,
+        "conductivity": -0.0103,
+        "score": 0.0
+      }
+    ],
+    "created_at": "2026-08-27T08:13:33.904937+00:00",
+    "_id": "f856ece4-5d30-4f01-ad30-4fddbabeff10"
   }
 ]
